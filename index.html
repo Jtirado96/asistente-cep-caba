@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Excedente y Tolerancia CEP</title>
+<title>Asistente CEP CABA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -1111,8 +1111,8 @@ body{background-color:var(--bg); background-image:linear-gradient(var(--grid) 1p
 <div class="app">
 <nav class="side" aria-label="Pasos del análisis">
   <div class="side-brand">
-    <span class="side-k">CEP · CABA</span>
-    <span class="side-t">Excedente Fiscal y Tolerancia Superficial</span>
+    <span class="side-k">Del relevamiento a la ficha</span>
+    <span class="side-t">Asistente CEP CABA</span>
   </div>
   <ol class="side-steps" id="sideSteps">
     <li><a href="#secDoc" data-sec="secDoc"><span class="sn">1</span>Documentación</a></li>
@@ -1128,15 +1128,16 @@ body{background-color:var(--bg); background-image:linear-gradient(var(--grid) 1p
     <div class="hero-top">
       <div>
         <div class="eyebrow-h">Agrimensura · Constitución de Estado Parcelario</div>
-        <h1>Excedente Fiscal y Tolerancia Superficial para CEP CABA</h1>
-        <p class="lead">Compara las superficies del archivo de relevamiento con el Informe de Dominio y con el Certificado de Empadronamiento de AGIP, a partir de la validación de nomenclatura catastral en Ciudad 3D y su georreferenciación.</p>
+        <h1>Asistente CEP CABA</h1>
+        <p class="lead" style="color:var(--side-k);font-weight:600;margin-top:.15em">Del relevamiento a la ficha parcelaria</p>
+        <p class="lead">Compara las superficies del archivo de relevamiento con el Informe de Dominio y con el Certificado de Empadronamiento de AGIP (excedente fiscal y tolerancia superficial), valida la nomenclatura en Ciudad 3D y entrega el DXF listo para presentar: bloques de formulario, polígonos a declarar y ficha parcelaria.</p>
       </div>
     </div>
     <div class="norma"><span class="chip">Art. 23 Ley 6.437</span><span class="chip">Título 5 Reglamento Técnico</span><span class="chip">Formato DXF Detalle Layers Bloques v4</span></div>
     <ol class="how">
       <li><b>Terreno</b>Mensura (09-M-PARCELA) contra Título (14-M-TITULO), según el art. 23 de la Ley 6.437: tolerancia del 5% con muros o del 1% sin cerramiento materializado.</li>
       <li><b>Edificado</b>Superficies de las capas M-M-##-SUP, clasificadas por color, contra las unidades constructivas de AGIP, según el Título 5: tolerancia del 5%, 3% o 2%.</li>
-      <li><b>Resultado</b>Indica si hay excedente fiscal y si corresponde declarar un alta o una baja ante AGIP.</li>
+      <li><b>Resultado</b>Indica si hay excedente fiscal y si corresponde un alta o una baja ante AGIP, y arma el DXF final con los bloques y la ficha parcelaria.</li>
     </ol>
   </header>
 
@@ -4011,7 +4012,7 @@ function informe(){
   const dir = [c.calle, c.nro].filter(Boolean).join(' ') || '—';
   const head = `
     <div class="hd">
-      <div><div class="k">Informe comparativo · CEP CABA</div><h1>Excedente Fiscal y Tolerancia Superficial</h1>
+      <div><div class="k">Asistente CEP CABA · Informe comparativo</div><h1>Excedente Fiscal y Tolerancia Superficial</h1>
       <div class="norm">Art. 23 Ley 6.437 de Catastro CABA (terreno) · Título 5 del Reglamento Técnico (superficie edificada)</div></div>
       <div class="smp"><div>SMP</div><strong>${esc(smp(c))}</strong></div>
     </div>
