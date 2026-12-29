@@ -3389,7 +3389,7 @@ async function ejemploAltaCompletar(){
   $('edWrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   edVista('papel');
   await edFicha();
-  try { const t = Ficha.expediente(ed.txt, 'EX-2026-42257756- -GCABA-DGROC'); edCargar(t); ed.expediente = 'EX-2026-42257756- -GCABA-DGROC'; edDibujar(); edLateral(); } catch(e){ console.error(e); }
+  try { const t = Ficha.expediente(ed.txt, 'EX-2026-11111111- -GCABA-DGROC'); edCargar(t); ed.expediente = 'EX-2026-11111111- -GCABA-DGROC'; edDibujar(); edLateral(); } catch(e){ console.error(e); }
 }
 $('bEjemploAlta').addEventListener('click', async () => {
   const b = $('bEjemploAlta'); b.disabled = true;
