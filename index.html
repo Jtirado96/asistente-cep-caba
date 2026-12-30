@@ -848,6 +848,18 @@ input.num{font-family:var(--f-mono); text-align:right}
 .ent .btn{padding:9px 18px; font-size:13.5px; min-width:190px}
 .ent .btn:disabled{opacity:.45; cursor:not-allowed}
 .ent-ok{color:var(--ok); font-weight:600}
+.ed{border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-top:12px}
+.ed-intro{margin:0}
+.ed-como{margin-top:6px; font-size:13px}
+.ed-como > summary{cursor:pointer; color:var(--accent); font-weight:600}
+.ed-como p{margin:6px 0 0; color:var(--muted)}
+.ed .tb-full{border-color:var(--accent); color:var(--accent)}
+.ed .tb-full[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
+.ed.ed-full{position:fixed; inset:0; z-index:900; margin:0; border:0; border-radius:0; display:flex; flex-direction:column}
+.ed.ed-full .ed-main{flex:1; min-height:0}
+.ed.ed-full .ed-view, .ed.ed-full .ed-side{height:auto !important; min-height:0}
+body.ed-abierto{overflow:hidden}
+
 @media (max-width:640px){ .etapas .e-st{display:none} .etapas{gap:2px} .etapa-t{font-size:18px} }
 
 .ed-desc{gap:8px}
@@ -3680,8 +3692,10 @@ function vistaEditor(box, E){
     const intro = modo === 'alta'
       ? `Lo relevado supera a lo empadronado: corresponde declarar un <b>alta de ${f(E.m2)} m²</b>. Si el sector nuevo está dentro de un polígono más grande, usá <b>Dividir polígono</b> para separarlo; después seleccioná cada polígono nuevo y marcalo como <b>superficie a declarar</b>. Al descargar, esos polígonos llevan el bloque <b>form</b> y el resto <b>form_empadronado</b> o <b>form_descubierto</b>.`
       : `${E.estado === 'baja' ? `Corresponde informar una <b>baja de ${f(E.m2)} m²</b> ante AGIP; la baja solo se informa y no se dibuja, así que toda la superficie relevada lleva bloque de superficie empadronada.` : 'La superficie relevada está dentro de la tolerancia, así que toda la superficie construida es superficie empadronada.'} Al descargar se agrega <b>form_empadronado</b> en los polígonos cubiertos y semicubiertos y <b>form_descubierto</b> en los descubiertos, en el centro de cada polígono. En la pestaña <b>Ficha parcelaria</b> podés armar la ficha con los linderos de Ciudad 3D.`;
+    const introCorta = modo === 'alta' ? `Corresponde declarar un <b>alta de ${f(E.m2)} m²</b>: marcá en el plano los polígonos a declarar (o dividilo si el sector nuevo está dentro de uno más grande).` : `${E.estado === 'baja' ? `Corresponde informar una <b>baja de ${f(E.m2)} m²</b> (solo se informa, no se dibuja).` : 'La superficie relevada está dentro de la tolerancia.'} Los bloques de superficie se agregan solos; en <b>Ficha parcelaria</b> armás la ficha.`;
     box.innerHTML = `
-      <p>${intro}</p>
+      <p class="ed-intro">${introCorta}</p>
+      <details class="ed-como"><summary>¿Cómo se hace?</summary><p>${intro}</p></details>
       <div class="ed" id="edWrap">
         <div class="ed-bar">
           <div class="ed-grp">
@@ -3699,6 +3713,7 @@ function vistaEditor(box, E){
             <button type="button" class="tb" id="edPTxt" aria-pressed="false">Texto</button>
             <button type="button" class="tb" id="edUndo">Deshacer</button>
             <button type="button" class="tb" id="edFit">Ajustar vista</button>
+            <button type="button" class="tb tb-full" id="edFull" aria-pressed="false" title="Pantalla completa (Esc para salir)"><span aria-hidden="true">⤢</span> Pantalla completa</button>
           </div>
         </div>
         <div class="ed-bar ed-bar2" id="edBar2">
@@ -3715,24 +3730,22 @@ function vistaEditor(box, E){
     $('edUndo').onclick = edDeshacer;
     $('edPSel').onclick = () => edPHerr('sel'); $('edPLin').onclick = () => edPHerr('lin'); $('edPTxt').onclick = () => edPHerr('txt');
     $('edFit').onclick = () => { ed.views[ed.vista] = null; edDibujar(); };
+    $('edFull').onclick = () => edPantalla(!$('edWrap').classList.contains('ed-full'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('edWrap')?.classList.contains('ed-full') && !document.querySelector('.fm-fondo:not([hidden])')) edPantalla(false); });
     box.querySelectorAll('.ed-pages .pg').forEach(b => b.onclick = () => edVista(b.dataset.v));
     edEventos($('edSvg'));
     window.addEventListener('resize', edAncho);
   }
   edAncho(); edVista(ed.vista, true); edLateral();
 }
-// el visor ocupa todo el ancho disponible, desde la barra lateral hasta el borde de la ventana
-function edAncho(){
+// el visor queda dentro de su panel; con "Pantalla completa" ocupa toda la ventana
+function edAncho(){ if ($('edWrap')) edDibujar(); }
+function edPantalla(si){
   const el = $('edWrap'); if (!el) return;
-  el.style.width = ''; el.style.marginLeft = '';
-  const side = document.querySelector('.app > .side');
-  const sr = side ? side.getBoundingClientRect() : null;
-  const izq = sr && sr.width > 0 && sr.height > 300 && sr.right < innerWidth / 2 ? sr.right : 0;
-  const der = document.documentElement.clientWidth;
-  const nat = el.getBoundingClientRect();
-  el.style.width = (der - izq) + 'px';
-  el.style.marginLeft = (izq - nat.left) + 'px';
-  edDibujar();
+  el.classList.toggle('ed-full', si); document.body.classList.toggle('ed-abierto', si);
+  const b = $('edFull'); b.setAttribute('aria-pressed', si); b.innerHTML = si ? '<span aria-hidden="true">✕</span> Salir de pantalla completa' : '<span aria-hidden="true">⤢</span> Pantalla completa';
+  state.ed.views[state.ed.vista] = null; edDibujar();
+  if (!si) el.scrollIntoView({ block: 'nearest' });
 }
 function edVista(v, inicial){
   const ed = state.ed; ed.vista = v;
