@@ -813,6 +813,45 @@ input.num{font-family:var(--f-mono); text-align:right}
 .ed-chk{display:flex; gap:8px; align-items:center; font-size:13px; font-weight:600}
 .ed-f{display:grid; gap:4px; font-size:12px; color:var(--muted)}
 .ed-row{display:flex; gap:6px; flex-wrap:wrap}
+.side-steps .side-g{font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--side-k); padding:14px 12px 2px; opacity:.9}
+.side-steps .side-g:first-child{padding-top:2px}
+.how-det{width:100%; text-align:left}
+.how-det > summary{cursor:pointer; color:var(--accent); font-weight:600; font-size:13.5px; text-align:center; list-style:none}
+.how-det > summary::-webkit-details-marker{display:none}
+.how-det > summary::after{content:" ▾"}
+.how-det[open] > summary::after{content:" ▴"}
+.how-det .how{margin-top:12px}
+.etapas{position:sticky; top:0; z-index:20; display:flex; gap:6px; align-items:center; padding:8px 10px; margin:0 0 14px; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(6px); border:1px solid var(--line); border-radius:10px; overflow-x:auto}
+.etapas a{display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:7px; text-decoration:none; color:var(--ink); font-size:13px; font-weight:600; white-space:nowrap}
+.etapas a:hover{background:var(--surface)}
+.etapas .e-st{font-weight:500; font-size:12px; color:var(--muted)}
+.etapas .e-ic{width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:11px; border:1.5px solid var(--line); color:var(--muted); flex:none}
+.etapas a.ok .e-ic{background:var(--ok); border-color:var(--ok); color:#fff}
+.etapas a.warn .e-ic{background:var(--warn); border-color:var(--warn); color:#fff}
+.etapas a.bad .e-ic{background:var(--bad); border-color:var(--bad); color:#fff}
+.etapas .e-sep{color:var(--muted); flex:none}
+.etapa-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:26px 2px 10px; padding-bottom:8px; border-bottom:2px solid var(--ink)}
+.etapa-n{font-family:var(--f-mono); font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+.etapa-t{font-family:var(--f-display); font-size:20px; font-weight:800; letter-spacing:-.01em}
+.etapa-s{font-size:13px; color:var(--muted); flex:1 1 220px}
+.h-res{margin-left:10px; font-size:11px; letter-spacing:.02em; text-transform:none; font-weight:600; padding:2px 8px; border-radius:20px; vertical-align:1px}
+.h-res:empty{display:none}
+.h-res.ok{background:var(--ok-soft); color:var(--ok)} .h-res.warn{background:var(--warn-soft); color:var(--warn)} .h-res.bad{background:var(--bad-soft); color:var(--bad)}
+.plegar{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:6px; font:inherit; font-size:12px; font-weight:600; text-transform:none; letter-spacing:0; padding:3px 9px; cursor:pointer; flex:none}
+.panel.plegado > .body, .panel.plegado > .body + .body{display:none}
+.panel.plegado > h2{border-bottom:0; border-radius:10px}
+.entreg{border-top:1px solid var(--line)}
+.ent-lista{list-style:none; margin:0; padding:0; display:grid; gap:0}
+.ent{display:flex; justify-content:space-between; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid var(--line); flex-wrap:wrap}
+.ent-i{display:grid; gap:3px; flex:1 1 260px}
+.ent-i .st{font-size:12.5px; color:var(--muted)}
+.ent .btn{padding:9px 18px; font-size:13.5px; min-width:190px}
+.ent .btn:disabled{opacity:.45; cursor:not-allowed}
+.ent-ok{color:var(--ok); font-weight:600}
+@media (max-width:640px){ .etapas .e-st{display:none} .etapas{gap:2px} .etapa-t{font-size:18px} }
+
+.ed-desc{gap:8px}
+.ed-desc .btn{width:100%; padding:9px 12px; font-size:13.5px}
 .fm-ven .tb{font:inherit; font-size:12.5px; font-weight:600; padding:6px 11px; border-radius:7px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; white-space:nowrap}
 .tb.primario, .fm-ven .tb.primario{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
 body.fm-abierto{overflow:hidden}
@@ -1145,11 +1184,15 @@ body{background-color:var(--bg); background-image:linear-gradient(var(--grid) 1p
     <span class="side-t">Asistente CEP CABA</span>
   </div>
   <ol class="side-steps" id="sideSteps">
+    <li class="side-g">Validación</li>
     <li><a href="#secDoc" data-sec="secDoc"><span class="sn">1</span>Documentación</a></li>
     <li><a href="#secVal" data-sec="secVal"><span class="sn">2</span>Ubicación y Ciudad 3D</a></li>
     <li><a href="#secTer" data-sec="secTer"><span class="sn">3</span>Terreno</a></li>
     <li><a href="#secEd" data-sec="secEd"><span class="sn">4</span>Superficie edificada</a></li>
-    <li><a href="#secCon" data-sec="secCon"><span class="sn">5</span>Conclusión</a></li>
+    <li class="side-g">Dibujo</li>
+    <li><a href="#secDxf" data-sec="secDxf"><span class="sn">5</span>Visor y ficha</a></li>
+    <li class="side-g">Conclusión</li>
+    <li><a href="#secCon" data-sec="secCon"><span class="sn">6</span>Conclusión y descargas</a></li>
   </ol>
   <div class="side-foot">Art. 23 Ley 6.437 · Título 5 Reglamento Técnico · Detalle Layers Bloques v4</div>
 </nav>
@@ -1164,13 +1207,16 @@ body{background-color:var(--bg); background-image:linear-gradient(var(--grid) 1p
       </div>
     </div>
     <div class="norma"><span class="chip">Art. 23 Ley 6.437</span><span class="chip">Título 5 Reglamento Técnico</span><span class="chip">Formato DXF Detalle Layers Bloques v4</span></div>
+    <details class="how-det"><summary>¿Cómo se analiza?</summary>
     <ol class="how">
       <li><b>Terreno</b>Mensura (09-M-PARCELA) contra Título (14-M-TITULO), según el art. 23 de la Ley 6.437: tolerancia del 5% con muros o del 1% sin cerramiento materializado.</li>
       <li><b>Edificado</b>Superficies de las capas M-M-##-SUP, clasificadas por color, contra las unidades constructivas de AGIP, según el Título 5: tolerancia del 5%, 3% o 2%.</li>
       <li><b>Resultado</b>Indica si hay excedente fiscal y si corresponde un alta o una baja ante AGIP, y arma el DXF final con los bloques y la ficha parcelaria.</li>
-    </ol>
+    </ol></details>
   </header>
 
+  <nav class="etapas" id="etapas" aria-label="Etapas del trámite" hidden></nav>
+  <div class="etapa-h" id="etValid"><span class="etapa-n">Etapa 1</span><span class="etapa-t">Validación</span><span class="etapa-s">Documentación, ubicación, terreno y superficie edificada contra AGIP</span><button class="link-btn" id="bPlegarVal" type="button" hidden>Plegar todo</button></div>
   <section class="panel upload" id="secDoc" aria-labelledby="hArch">
     <h2 id="hArch"><span><span class="step">1</span>Documentación</span><button class="link-btn" id="bReset" type="button" hidden>Empezar de nuevo</button></h2>
     <div class="body">
@@ -1195,9 +1241,8 @@ body{background-color:var(--bg); background-image:linear-gradient(var(--grid) 1p
   <div id="results" hidden>
     <section class="panel ficha" id="ficha" aria-label="Identificación de la parcela"></section>
     <section class="kpis" id="kpis" aria-label="Indicadores principales"></section>
-
     <section class="panel" id="secVal" aria-labelledby="hVal">
-      <h2 id="hVal"><span><span class="step">2</span>Ubicación y Ciudad 3D</span><span class="legend"><span><i style="background:#2f6fe0"></i>Ciudad 3D</span><span><i style="background:#e73d1e"></i>Mensura DXF</span><span><i style="background:#19d3ff"></i>Manzana DXF</span></span></h2>
+      <h2 id="hVal"><span><span class="step">2</span>Ubicación y Ciudad 3D<span class="h-res" id="resVal"></span></span><span class="legend"><span><i style="background:#2f6fe0"></i>Ciudad 3D</span><span><i style="background:#e73d1e"></i>Mensura DXF</span><span><i style="background:#19d3ff"></i>Manzana DXF</span></span></h2>
       <div class="body val-grid">
         <div class="stack">
           <div class="vcard" id="vGeo"></div>
@@ -1206,9 +1251,8 @@ body{background-color:var(--bg); background-image:linear-gradient(var(--grid) 1p
         <div class="mapbox"><div id="mapa" role="region" aria-label="Mapa de la manzana"></div><p class="fine" id="mapNota"></p></div>
       </div>
     </section>
-
     <section class="panel" id="secTer" aria-labelledby="hTer">
-      <h2 id="hTer"><span><span class="step">3</span>Terreno · Mensura contra título</span><span class="legend"><span><i style="background:#2f5fd0"></i>Mensura</span><span><i style="background:#e0ac00"></i>Título</span></span></h2>
+      <h2 id="hTer"><span><span class="step">3</span>Terreno · Mensura contra título<span class="h-res" id="resTer"></span></span><span class="legend"><span><i style="background:#2f5fd0"></i>Mensura</span><span><i style="background:#e0ac00"></i>Título</span></span></h2>
       <div class="body split">
         <div id="planTerreno"></div>
         <div class="stack">
@@ -1225,9 +1269,8 @@ body{background-color:var(--bg); background-image:linear-gradient(var(--grid) 1p
         </div>
       </div>
     </section>
-
     <section class="panel" id="secEd" aria-labelledby="hEd">
-      <h2 id="hEd"><span><span class="step">4</span>Superficie edificada · Relevamiento contra AGIP</span><span class="legend" id="legend"></span></h2>
+      <h2 id="hEd"><span><span class="step">4</span>Superficie edificada · Relevamiento contra AGIP<span class="h-res" id="resEd"></span></span><span class="legend" id="legend"></span></h2>
       <div class="body">
         <div class="plans" id="plans"></div>
         <div class="split2">
@@ -1256,27 +1299,27 @@ body{background-color:var(--bg); background-image:linear-gradient(var(--grid) 1p
         </div>
       </div>
     </section>
-
     <section class="panel obs" id="obsPanel" aria-labelledby="hObs" hidden>
       <h2 id="hObs"><span>Observaciones</span><span class="count" id="obsCount"></span></h2>
       <div class="body"><ul class="avisos" id="avisos"></ul></div>
     </section>
-
-    <section class="panel" id="secCon" aria-labelledby="hCon">
-      <h2 id="hCon"><span><span class="step">5</span>Conclusión</span></h2>
-      <div class="body concl" id="conclusion"></div>
-    </section>
-
+    <div class="etapa-h" id="etDib"><span class="etapa-n">Etapa 2</span><span class="etapa-t">Dibujo</span><span class="etapa-s">Bloques de superficie, polígonos a declarar, formularios de avalúo y ficha parcelaria</span></div>
     <section class="panel" id="secDxf" aria-labelledby="hDxf">
-      <h2 id="hDxf"><span>Completar el DXF · bloques de superficie</span></h2>
+      <h2 id="hDxf"><span><span class="step">5</span>Visor · completar el DXF y la ficha parcelaria</span></h2>
       <div class="body bq" id="dxfBloques"></div>
     </section>
-
-    <div class="dl">
-      <button class="btn" id="bPdf" type="button">Descargar PDF</button>
-      <span class="st" id="dlStatus">El PDF lleva el formato de informe en hoja A4.</span>
-      <button class="link-btn" id="bPrev" type="button">Ver vista previa del PDF</button>
-    </div>
+    <div class="etapa-h" id="etCon"><span class="etapa-n">Etapa 3</span><span class="etapa-t">Conclusión</span><span class="etapa-s">Resultado del análisis y archivos para presentar</span></div>
+    <section class="panel" id="secCon" aria-labelledby="hCon">
+      <h2 id="hCon"><span><span class="step">6</span>Conclusión y descargas</span></h2>
+      <div class="body concl" id="conclusion"></div>
+      <div class="body entreg">
+        <h3 class="h3">Archivos para presentar</h3>
+        <ul class="ent-lista">
+          <li class="ent"><div class="ent-i"><b>Informe de excedente fiscal y tolerancia</b><span class="st" id="dlStatus">PDF en hoja A4.</span><button class="link-btn" id="bPrev" type="button">Ver vista previa del PDF</button></div><button class="btn" id="bPdf" type="button">Descargar PDF</button></li>
+        </ul>
+        <ul class="ent-lista" id="entDin"></ul>
+      </div>
+    </section>
     <div class="prev off" id="pdfPrev"><div class="sheet-scroll"><article class="sheet" id="sheet"></article></div></div>
   </div>
   <p class="privacidad" id="privacidad" hidden>Los archivos se procesan en tu navegador y no se envían a ningún servidor. Esta página registra de forma anónima, sin cookies, las visitas y la cantidad de informes generados, para conocer cuánto se usa.</p>
@@ -3320,6 +3363,7 @@ function actualizar(){
   if (state.manual) $('certEdit').open = true;
   if (listo && !state.visible) evento(state.ejemplo ? 'ejemplo-abierto' : 'informe-generado', state.ejemplo ? 'Ejemplo abierto' : 'Informe generado');
   if (listo && !state.visible){
+    state.autoPlegar = true; state.descargas = {};
     const r = $('results'); r.classList.remove('reveal'); void r.offsetWidth; r.classList.add('reveal');
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (ENTORNO !== 'demo') setTimeout(() => r.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' }), 60);
@@ -4143,7 +4187,7 @@ function edLateral(){
   const alta = ed.modo === 'alta';
   const p = ed.sup.find(s => s.h === ed.sel);
   let html = '';
-  if (ed.vista === 'papel') html += edCardPapel() + edCardFicha();
+  if (ed.vista === 'papel') html += edCardFicha() + edCardPapel();
   else {
     if (p) {
       const dec = ed.decl.get(p.h);
@@ -4197,6 +4241,7 @@ function edLateral(){
     descarga = `<div class="ed-card"><button class="btn" id="bDxf" type="button">Descargar DXF completado</button>
       <div class="ed-s" id="dxfStatus">Formato AutoCAD 2010 DXF. El resto del archivo queda igual.</div></div>`;
   }
+  if (ed.vista === 'papel') descarga = descarga.replace('<div class="ed-card">', '<div class="ed-card ed-desc"><div class="ed-k">Descargas</div>' + edBotonPdf());
   html += descarga;
   side.innerHTML = html;
   const chk = $('edDec');
@@ -4206,27 +4251,28 @@ function edLateral(){
   const ir = h => { const q = ed.sup.find(s => s.h === h); if (!q) return; if (ed.vista !== 'modelo') edVista('modelo'); ed.planta = q.planta; ed.sel = q.h; edTabs(); edDibujar(); edLateral(); };
   side.querySelectorAll('.ed-list button, .ed-card .lnk').forEach(b => b.onclick = () => ir(b.dataset.h));
   side.querySelectorAll('.ed-sug button').forEach(b => b.onclick = () => edMarcar(ed._S.combos[+b.dataset.i].sel.map(q => q.h)));
-  if ($('bDxfAlta')) $('bDxfAlta').onclick = descargarDxfEditor;
-  if ($('bDxf')) $('bDxf').onclick = descargarDxfEditor;
+  if ($('bDxfAlta')) $('bDxfAlta').onclick = () => descargarDxfEditor();
+  if ($('bDxf')) $('bDxf').onclick = () => descargarDxfEditor();
   if ($('edFicha')) $('edFicha').onclick = edFicha;
   if (ed.vista === 'papel') edCardPapelEventos();
   edCardFormulariosEventos();
+  etapasRender();
   if ($('edExp')) $('edExp').onchange = e => {
     const v = e.target.value.trim(); if (!v) return;
     try { const t = Ficha.expediente(ed.txt, v); ed.undo.push({ txt: ed.txt, decl: new Map(ed.decl) }); edCargar(t); ed.expediente = v; edDibujar(); $('edFichaSt').textContent = 'Nº de expediente actualizado en la ficha.'; }
     catch(er){ $('edFichaSt').textContent = 'No se pudo escribir el expediente: ' + (er.message || er); }
   };
 }
-async function descargarDxfEditor(){
+async function descargarDxfEditor(st = 'dxfStatus'){
   const ed = state.ed;
   try {
     const B = Bloques.proponer(ed.txt, ed.sup, ed.modo === 'alta' ? ed.decl : new Map());
     if (B.faltan.length) throw new Error('el DXF no tiene la definición del bloque ' + B.faltan.join(', '));
     const txt = Bloques.escribir(ed.txt, B.items.filter(it => !it.existente));
     const nombre = state.dxfName.replace(/\.dxf$/i, '') + '_bloques.dxf';
-    await guardar(nombre, new Blob([aBytes(txt)], {type: 'application/dxf'}), 'dxfStatus');
+    await guardar(nombre, new Blob([aBytes(txt)], {type: 'application/dxf'}), st);
     evento(ed.modo === 'alta' ? 'dxf-alta' : 'dxf-bloques', ed.modo === 'alta' ? 'DXF completado con alta' : 'DXF completado con bloques');
-  } catch(e){ $('dxfStatus').textContent = 'No se pudo generar el DXF: ' + (e.message || e); console.error(e); }
+  } catch(e){ if ($(st)) $(st).textContent = 'No se pudo generar el DXF: ' + (e.message || e); console.error(e); }
 }
 
 /* --- ficha parcelaria automática --- */
@@ -4235,12 +4281,11 @@ function edCardFicha(){
   const online = ENTORNO === 'web' || ENTORNO === 'demo';
   const smp = state.c3d?.res?.smp;
   return `<div class="ed-card"><div class="ed-k">Ficha parcelaria automática</div>
-    <div class="ed-s">Consulta en Ciudad 3D la manzana y las parcelas linderas y arma en el layout: contorno de la parcela, superficies de planta baja según el RT 19.4.4 (cubiertas con rayado a 45° de la L.O., semicubiertas con doble línea cruzada, descubiertas sin rayado, precarias con rayado a 90°), letras y cotas de los lados, números de las parcelas linderas, prolongación de los linderos, línea de edificación con la distancia a cada esquina (no en parcelas de esquina) y la escala de la ventana. En la ventana quedan apagadas las capas de superficies, título y muros separativos.</div>
+    <div class="ed-s">Arma la ficha en el layout con la manzana y las linderas de Ciudad 3D y las superficies de planta baja (RT 19.4.4).</div>
     <button type="button" class="tb" id="edFicha" ${online && smp ? '' : 'disabled'}>${I ? 'Volver a armar la ficha' : 'Armar ficha con Ciudad 3D'}</button>
-    <div class="ed-s" id="edFichaSt">${!online ? 'Disponible en la versión publicada de la página (necesita consultar Ciudad 3D).' : !smp ? 'Primero la parcela tiene que encontrarse en Ciudad 3D (paso 2).' : I ? '' : 'Si el layout ya tiene una ficha dibujada, se reemplazan el contorno, las medidas y los linderos; el norte, el número de expediente y el recuadro quedan como están.'}</div>
-    <label class="ed-f">Nº de expediente (arriba a la izquierda)<input id="edExp" value="${esc(ed.expediente ?? Ficha.expedienteActual(ed.txt))}" placeholder="EX-2026-12345678- -GCABA-DGROC" autocomplete="off"></label>
-    ${I ? `<div class="ed-s"><b>Escala:</b> 1:${I.escala}<br><b>Superficies en planta baja:</b> ${[['cubierta','cubiertas (rayado a 45°)'],['semicubierta','semicubiertas (doble línea cruzada)'],['descubierta','descubiertas'],['precaria','precarias (rayado a 90°)']].filter(([k]) => I.superficies?.[k]).map(([k, t]) => I.superficies[k] + ' ' + t).join(' · ') || 'ninguna'}${ed.fichaFuera?.length ? `<br><b>Fuera de la parcela (no se dibujan):</b> ${ed.fichaFuera.map(p => f(p.area) + ' m² de ' + Engine.NOMBRE_PLANTA(p.planta)).join(' · ')}. Si es un balcón o cuerpo sobre la vereda, corresponde representarlo como invasión a la vía pública (RT 19.4.4.2 e).` : ''}<br><b>Lados:</b> ${I.lados.join(' · ')}<br><b>Linderas:</b> ${I.vecinos.length ? I.vecinos.join(' · ') : 'no se encontraron'}<br><b>Distancia a las esquinas (L.E.):</b> ${I.esquina ? 'no corresponde, la parcela está en esquina' : I.distancias.length ? I.distancias.join(' m · ') + ' m' : 'sin datos de la manzana en Ciudad 3D'}</div>
-      <div class="ed-s">Revisá la ficha en el visor antes de descargar. Con <b>Deshacer</b> (en la pestaña Plano) volvés a la ficha anterior.</div>` : ''}
+    <div class="ed-s" id="edFichaSt">${!online ? 'Disponible en la versión publicada de la página (necesita consultar Ciudad 3D).' : !smp ? 'Primero la parcela tiene que encontrarse en Ciudad 3D (paso 2).' : ''}</div>
+    <label class="ed-f">Nº de expediente<input id="edExp" value="${esc(ed.expediente ?? Ficha.expedienteActual(ed.txt))}" placeholder="EX-2026-12345678- -GCABA-DGROC" autocomplete="off"></label>
+    ${I ? `<div class="ed-s">Revisá la ficha en el visor antes de descargar. Con <b>Deshacer</b> volvés a la ficha anterior.</div>` : ''}
   </div>`;
 }
 // Superficies que se dibujan en la ficha: solo las de planta baja (las de los otros pisos no van)
@@ -4411,6 +4456,7 @@ function edPDoble(ev){
   ed.pherr = 'sel'; ed.psel = h; edPHerr('sel'); ed.psel = h; edDibujar(); edLateral();
   setTimeout(() => { const i = $('edPVal'); if (i) { i.focus(); i.select(); } }, 30);
 }
+const edBotonPdf = () => `<button type="button" class="btn" id="edPPdf">Descargar ficha en PDF</button><div class="ed-s" id="edPdfSt">Tamaño del layout, en negro, con las puntas de CATASTRO_CABA_PUNTAS.ctb.</div>`;
 const edOpcColor = c => COLORES_PUNTA.map(([k, n]) => `<option value="${k}" ${+c === k ? 'selected' : ''}>${n} · punta ${String(PUNTAS[k].toFixed(2)).replace('.', ',')} mm</option>`).join('');
 function edCardPapel(){
   const ed = state.ed; let html = '';
@@ -4426,7 +4472,7 @@ function edCardPapel(){
       <label class="ed-f">Color<select id="edPLinC">${edOpcColor(ed.pcolor)}</select></label></div>`;
   } else {
     const e = ed.psel && edPEnt(ed.psel);
-    if (!e) html += `<div class="ed-card"><div class="ed-s">Hacé clic en un elemento de la ficha para moverlo, cambiarle el color o borrarlo. Doble clic en un texto para reescribirlo. Con <b>Línea</b> y <b>Texto</b> agregás elementos nuevos. Las cotas quedan fijas.</div></div>`;
+    if (!e) html += `<div class="ed-card"><div class="ed-k">Edición de la ficha</div><div class="ed-s">Hacé clic en un elemento de la ficha para moverlo, cambiarle el color o borrarlo. Doble clic en un texto para reescribirlo. Con <b>Línea</b> y <b>Texto</b> agregás elementos nuevos. Las cotas quedan fijas.</div></div>`;
     else {
       html += `<div class="ed-card"><div class="ed-k">${NOMBRE_ENT[e.tipo] || e.tipo}${e.bloque ? ' · ' + esc(e.bloque) : ''}</div><div class="ed-s">Capa ${esc(e.capa)}</div>`;
       if (e.bloqueada) html += `<p class="ed-s">${e.tipo === 'DIMENSION' ? 'Las cotas son las originales del dibujo: no se pueden mover ni reescribir.' : e.tipo === 'HATCH' ? 'El rayado sigue a su contorno: mové los puntos de la polilínea que lo limita.' : 'Este elemento no se puede modificar.'}</p>`;
@@ -4444,13 +4490,11 @@ function edCardPapel(){
   if (dist.length) html += `<div class="ed-card"><div class="ed-k">Distancias a las esquinas</div>
     <div class="ed-s">Salen del dibujo de la manzana (capa 07-M-MANZANA) según cómo se georreferenció la parcela. Si el valor es otro, corregilo acá.</div>
     ${dist.map((e, i) => `<label class="ed-f">Distancia ${i + 1}<input class="edDist" data-h="${e.h}" inputmode="decimal" value="${esc(e.texto.trim())}"></label>`).join('')}</div>`;
-  html += `<div class="ed-card"><div class="ed-k">Ficha en PDF</div><div class="ed-s">Al tamaño del layout, en negro y con los espesores de punta de CATASTRO_CABA_PUNTAS.ctb (rojo 0,15 · amarillo 0,20 · blanco 0,25 · verde 0,30 · cian 0,40 · azul 0,50 mm…).</div>
-    <button type="button" class="tb" id="edPPdf">Descargar ficha en PDF</button><div class="ed-s" id="edPdfSt"></div></div>`;
   return html;
 }
 function edCardPapelEventos(){
   const ed = state.ed;
-  if ($('edPPdf')) $('edPPdf').onclick = fichaPdf;
+  if ($('edPPdf')) $('edPPdf').onclick = () => fichaPdf();
   document.querySelectorAll('#edSide .edDist').forEach(i => {
     const ap = () => { const v = i.value.trim().replace(',', '.'); const e = edPEnt(i.dataset.h); if (!e || !v || v === e.texto.trim()) return; if (!/^\d+(\.\d+)?$/.test(v)) { edHint('La distancia tiene que ser un número, por ejemplo 17.10'); return; } edPAplicar({ tipo: 'texto', h: i.dataset.h, valor: (+v).toFixed(2) }, 'Distancia a la esquina corregida.'); };
     i.onchange = ap; i.onkeydown = ev => { if (ev.key === 'Enter') ap(); };
@@ -4473,8 +4517,8 @@ function edCardPapelEventos(){
 }
 
 /* --- ficha en PDF vectorial --- */
-function fichaPdf(){
-  const ed = state.ed, P = ed.geo.papel, capas = ed.geo.capas || {}, st = $('edPdfSt');
+function fichaPdf(stId = 'edPdfSt'){
+  const ed = state.ed, P = ed.geo.papel, capas = ed.geo.capas || {}, st = $(stId);
   try {
     if (!window.jspdf) throw new Error('no se pudo cargar el generador de PDF');
     const vps = P.vports.filter(q => q.w > 0 && q.h > 0);
@@ -4548,7 +4592,7 @@ function fichaPdf(){
     for (const t of P.trazos) if (plot(t.capa)) linea(t.pts, t.color);
     for (const t of P.textos) if (plot(t.capa)) texto(t, t.x, t.y, t.alto, t.rot);
     const nombre = state.dxfName.replace(/\.dxf$/i, '') + '_ficha.pdf';
-    guardar(nombre, doc.output('blob'), 'edPdfSt');
+    guardar(nombre, doc.output('blob'), stId);
     evento('ficha-pdf', 'Ficha descargada en PDF');
   } catch(e){ if (st) st.textContent = 'No se pudo generar el PDF: ' + (e.message || e); console.error(e); }
 }
@@ -4792,6 +4836,107 @@ function edCardFormulariosEventos(){
   if ($('edIrFicha')) $('edIrFicha').onclick = () => { edVista('papel'); $('edWrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 }
 
+/* --- etapas del trámite: Validación · Dibujo · Conclusión --- */
+const PLEGABLES = ['secVal', 'secTer', 'secEd'];
+function plegar(id, si){
+  const s = $(id); if (!s) return;
+  s.classList.toggle('plegado', si);
+  const b = s.querySelector('.plegar'); if (b) { b.textContent = si ? 'Ver detalle' : 'Plegar'; b.setAttribute('aria-expanded', String(!si)); }
+  if (!si && id === 'secVal') setTimeout(() => { if (typeof mapa !== 'undefined' && mapa) { mapa.invalidateSize(); encuadrar(); } }, 60);
+  const bt = $('bPlegarVal'); if (bt) bt.textContent = PLEGABLES.every(x => $(x)?.classList.contains('plegado')) ? 'Desplegar todo' : 'Plegar todo';
+}
+(() => {
+  for (const id of PLEGABLES) {
+    const h = $(id)?.querySelector('h2'); if (!h) continue;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'plegar'; b.textContent = 'Plegar'; b.setAttribute('aria-expanded', 'true');
+    b.onclick = () => plegar(id, !$(id).classList.contains('plegado'));
+    h.appendChild(b);
+  }
+  $('bPlegarVal').onclick = () => { const todos = PLEGABLES.every(id => $(id).classList.contains('plegado')); PLEGABLES.forEach(id => plegar(id, !todos)); };
+})();
+// lo que ya se descargó en esta sesión
+state.descargas = state.descargas || {};
+const guardarBase = guardar;
+guardar = async function(filename, data, st){
+  await guardarBase(filename, data, st);
+  const k = /_bloques\.dxf$/i.test(filename) ? 'dxf' : /_ficha\.pdf$/i.test(filename) ? 'ficha' : /^informe_/i.test(filename) ? 'informe' : null;
+  if (k) state.descargas[k] = filename;
+  etapasRender();
+};
+function estadoDibujo(){
+  const ed = state.ed;
+  if (!ed) return null;
+  const r = { alta: ed.modo === 'alta', pasos: [] };
+  if (r.alta) {
+    const decl = [...ed.decl.entries()].map(([h, d]) => ({ p: ed.sup.find(s => s.h === h), d })).filter(x => x.p);
+    const sum = decl.reduce((a, x) => a + x.p.area, 0), nuevo = ed.agip + sum, pct = nuevo ? (ed.constr - nuevo) * 100 / nuevo : 0;
+    const faltaTipo = decl.some(x => !x.d.tipo || !String(x.d.nform).trim());
+    r.declOk = decl.length && Math.abs(pct) <= Engine.tsTitulo5(nuevo) && !faltaTipo;
+    r.dxfMotivo = !decl.length ? 'Marcá en el visor los polígonos a declarar.' : faltaTipo ? 'Completá en el visor el tipo y el Nº de formulario de cada polígono declarado.' : '';
+    const pares = new Map(); for (const [, d] of ed.decl) if (d.tipo && String(d.nform).trim()) pares.set(formClave(d), d);
+    r.forms = [...pares.entries()].map(([k, d]) => ({ k, d, reg: ed.formularios.get(k) }));
+    r.pasos.push([r.declOk ? 'ok' : 'warn', r.declOk ? 'Alta declarada' : 'Falta declarar el alta']);
+    const listos = r.forms.filter(x => x.reg?.listo).length;
+    r.formsOk = r.forms.length && listos === r.forms.length;
+    r.pasos.push([r.formsOk ? 'ok' : 'warn', `Formularios ${listos}/${r.forms.length || '–'}`]);
+  } else { r.declOk = true; r.dxfMotivo = ''; r.forms = []; r.formsOk = true; r.pasos.push(['ok', 'Bloques listos']); }
+  r.tieneLayout = !!ed.geo?.papel?.vports?.length;
+  r.fichaOk = !!ed.fichaInfo || !!state.descargas.ficha;
+  r.pasos.push([r.fichaOk ? 'ok' : 'warn', r.fichaOk ? 'Ficha armada' : 'Ficha pendiente']);
+  return r;
+}
+function etapasRender(){
+  const bar = $('etapas');
+  if (!bar) return;
+  const listo = !$('results').hidden;
+  bar.hidden = !listo; $('bPlegarVal').hidden = !listo;
+  if (!listo) return;
+  let ev; try { ev = evaluar(); } catch(e){ return; }
+  const { T, E, vT, vE } = ev;
+  const V = validaciones();
+  // resultado de cada paso de la validación, a la vista aunque el paso esté plegado
+  const geoOk = V.geoEstado === 'ok', regOk = V.regEstado === 'ok', cargando = V.regEstado === 'load' || V.geoEstado === 'load';
+  const rVal = cargando ? ['', 'Consultando…'] : regOk && geoOk ? ['ok', 'Registrada · georreferenciación verificada'] : V.regEstado === 'no' || V.geoEstado === 'bad' ? ['bad', V.regEstado === 'no' ? 'No figura en Ciudad 3D' : 'Georreferenciación con error'] : ['warn', regOk ? 'Verificar georreferenciación' : 'Sin respuesta de Ciudad 3D'];
+  const rTer = T.estado === 'si' ? ['bad', 'Existe excedente fiscal'] : T.estado === 'faltan' ? ['warn', 'Faltan datos'] : ['ok', 'Sin excedente fiscal'];
+  const rEd = vE === 'ok' ? ['ok', E.estado === 'no' ? 'Sin superficie' : 'Dentro de la tolerancia'] : ['warn', `${E.estado === 'alta' ? 'Alta' : 'Baja'} de ${f(E.m2)} m²`];
+  for (const [id, [c, t]] of [['resVal', rVal], ['resTer', rTer], ['resEd', rEd]]) { const el = $(id); if (el) { el.className = 'h-res' + (c ? ' ' + c : ''); el.textContent = t; } }
+  // la primera vez, se pliegan los pasos que dieron bien
+  if (state.autoPlegar && !cargando) { state.autoPlegar = false; [['secVal', rVal], ['secTer', rTer], ['secEd', rEd]].forEach(([id, [c]]) => plegar(id, c === 'ok')); }
+  const D = estadoDibujo();
+  const sVal = rVal[0] === 'bad' ? 'bad' : rVal[0] === 'warn' ? 'warn' : 'ok';
+  const sDib = !D ? '' : D.pasos.every(p => p[0] === 'ok') ? 'ok' : 'warn';
+  const claves = D ? ['informe', 'dxf', 'ficha'] : ['informe'];
+  const hechos = claves.filter(k => state.descargas[k]).length, total = claves.length;
+  const sCon = hechos === total ? 'ok' : '';
+  const it = (href, cls, n, t, st) => `<a href="#${href}" class="${cls}"><span class="e-ic">${cls === 'ok' ? '✓' : cls === 'bad' ? '!' : n}</span>${t}<span class="e-st">${st}</span></a>`;
+  bar.innerHTML = it('etValid', sVal, 1, 'Validación', `${rTer[1]} · ${rEd[1]}`) + '<span class="e-sep">›</span>'
+    + it('etDib', sDib, 2, 'Dibujo', D ? D.pasos.map(p => p[1]).join(' · ') : 'Disponible con tu DXF') + '<span class="e-sep">›</span>'
+    + it('etCon', sCon, 3, 'Conclusión', `${hechos}/${total} ${total > 1 ? 'archivos descargados' : 'archivo descargado'}`);
+  entregables(D);
+}
+function entregables(D){
+  const box = $('entDin'); if (!box) return;
+  const ed = state.ed, ok = k => state.descargas[k] ? `<span class="ent-ok">Descargado: ${esc(state.descargas[k])}</span>` : '';
+  let h = '';
+  const dxfDis = !D || !D.declOk;
+  h += `<li class="ent"><div class="ent-i"><b>DXF completado (AutoCAD 2010)</b><span class="st" id="entDxfSt">${ok('dxf') || (!D ? 'Cargá tu DXF de relevamiento para completarlo.' : D.dxfMotivo || (D.alta ? 'Con los bloques, el polígono declarado y la ficha parcelaria del layout.' : 'Con los bloques de superficie y la ficha parcelaria del layout.'))}</span></div>
+    <button class="btn" type="button" id="entDxf" ${dxfDis ? 'disabled' : ''}>Descargar DXF</button></li>`;
+  h += `<li class="ent"><div class="ent-i"><b>Ficha parcelaria en PDF</b><span class="st" id="entFichaSt">${ok('ficha') || (!D ? 'Cargá tu DXF de relevamiento.' : !D.tieneLayout ? 'El DXF no tiene layout con ventana.' : D.fichaOk ? 'Al tamaño del layout, con las puntas de CATASTRO_CABA_PUNTAS.ctb.' : 'Armala en el visor (pestaña Ficha parcelaria) antes de descargarla.')}</span></div>
+    <button class="btn" type="button" id="entFicha" ${!D || !D.tieneLayout ? 'disabled' : ''}>Descargar ficha</button></li>`;
+  if (D && D.alta) {
+    if (!D.forms.length) h += `<li class="ent"><div class="ent-i"><b>Formularios de avalúo</b><span class="st">Elegí en el visor el tipo y el Nº de formulario de cada polígono declarado.</span></div></li>`;
+    for (const x of D.forms) {
+      const arch = FORM_ARCHIVO[x.reg?.variante || x.d.tipo];
+      h += `<li class="ent"><div class="ent-i"><b>Formulario de avalúo ${arch ? esc(arch.replace('Formulario_', '').replace('_descriptivo', ' descriptivo')) : esc(x.d.tipo)} · Nº ${esc(x.d.nform)}</b><span class="st">${x.reg?.listo ? '<span class="ent-ok">PDF descargado</span>' : 'Pendiente: marcá las características y descargalo.'}</span></div>
+        ${arch ? `<button class="btn" type="button" data-entform="${esc(x.k)}">${x.reg?.listo ? 'Revisar' : 'Completar'}</button>` : ''}</li>`;
+    }
+  }
+  box.innerHTML = h;
+  if ($('entDxf')) $('entDxf').onclick = () => descargarDxfEditor('entDxfSt');
+  if ($('entFicha')) $('entFicha').onclick = () => fichaPdf('entFichaSt');
+  box.querySelectorAll('[data-entform]').forEach(b => b.onclick = () => formAbrir(b.dataset.entform));
+}
+
 // Arma el PDF "impreso" del formulario: dibuja en la hoja la apariencia de cada casillero marcado y el texto de
 // cada campo, y quita los campos, botones, scripts y la aclaración en rojo (lo mismo que imprimir a PDF).
 async function formPdfImpreso(L, bytes, campos){
@@ -5001,7 +5146,7 @@ function vista(){
       <div class="vchips">${chipNom()}${chipC3d()}</div>
       <div class="f-acts">
         ${smpTxt !== '—' ? `<a class="btn2" href="https://ciudad3d.buenosaires.gob.ar/?smp=${encodeURIComponent(smpTxt.toUpperCase())}" target="_blank" rel="noopener">Ver en Ciudad 3D ↗</a>` : ''}
-        <button class="btn" type="button" id="bPdfTop">Descargar PDF</button>
+        <button class="btn" type="button" id="bPdfTop">Ir a las descargas</button>
       </div>
     </div>
     <div class="f-res">
@@ -5009,7 +5154,7 @@ function vista(){
       <div class="res-card ${vE}"><span>Edificado</span><b>${bigEcorto}</b></div>
     </div>`;
 
-  $('bPdfTop').onclick = () => $('bPdf').click();
+  $('bPdfTop').onclick = () => $('etCon').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   const V = validaciones(), C = V.cmp, P = V.P;
   const geoTxt = { ok: ['ok', 'Verificada · tol. 0,51 m'], warn: ['warn', 'Verificar · tol. 0,51 m'], bad: ['bad', 'Error · tol. 2,01 m'], nogeo: ['warn', 'Sin geometría para comparar'], nodxf: ['warn', 'DXF sin coordenadas CABA 2019'], error: ['warn', 'Sin respuesta'], off: ['', 'No consultado'], load: ['', 'Consultando…'] }[V.geoEstado] || ['', ''];
   const regTxt = { ok: ['ok', 'Registrada'], no: ['bad', 'No figura'], error: ['warn', 'Sin respuesta'], off: ['', 'No consultado'], load: ['', 'Consultando…'] }[V.regEstado] || ['', ''];
@@ -5268,6 +5413,7 @@ function render(){
   planes();
   vistaBloques();
   avisos();
+  etapasRender();
 }
 
 /* ---------- Descargas ---------- */
@@ -5277,7 +5423,7 @@ async function guardar(filename, data, st = 'dlStatus'){
   const blob = data instanceof Blob ? data : new Blob([data]);
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  $(st).textContent = 'Listo: ' + filename;
+  ($(st) || {}).textContent = 'Listo: ' + filename;
 }
 $('bPrev').addEventListener('click', () => {
   const p = $('pdfPrev'), off = p.classList.toggle('off');
