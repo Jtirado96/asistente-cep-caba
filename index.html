@@ -781,7 +781,7 @@ input.num{font-family:var(--f-mono); text-align:right}
 .rep-h{font-family:var(--f-display); font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:8px 0 0; text-align:center}
 .bq{display:grid; gap:12px}
 .ed{border-block:1px solid var(--line); background:var(--surface); box-sizing:border-box; position:relative}
-.ed-bar{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 14px; padding:8px 14px; border-bottom:1px solid var(--line); background:var(--surface-2)}
+.ed-bar{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 14px; padding:8px 14px; border-bottom:1px solid var(--line); background:var(--bg)}
 .ed-bar2{justify-content:flex-start; gap:8px 24px; padding-block:6px; background:var(--surface)}
 .ed-bar[hidden]{display:none}
 .ed-grp,.ed-tabs,.ed-tools,.ed-pages,.ed-capas,.ed-obra{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
@@ -813,6 +813,33 @@ input.num{font-family:var(--f-mono); text-align:right}
 .ed-chk{display:flex; gap:8px; align-items:center; font-size:13px; font-weight:600}
 .ed-f{display:grid; gap:4px; font-size:12px; color:var(--muted)}
 .ed-row{display:flex; gap:6px; flex-wrap:wrap}
+.fm-ven .tb{font:inherit; font-size:12.5px; font-weight:600; padding:6px 11px; border-radius:7px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; white-space:nowrap}
+.tb.primario, .fm-ven .tb.primario{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+body.fm-abierto{overflow:hidden}
+.fm-fondo{position:fixed; inset:0; z-index:1000; background:rgba(10,18,28,.55); display:flex; align-items:stretch; justify-content:center; padding:16px}
+.fm-fondo[hidden]{display:none}
+.fm-ven{background:var(--surface); color:var(--ink); border-radius:12px; width:min(980px,100%); display:flex; flex-direction:column; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.fm-cab{display:flex; gap:12px; justify-content:space-between; align-items:flex-start; padding:14px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap}
+.fm-tit{font-weight:650; font-size:15px; margin-top:2px}
+.fm-acc{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.fm-sel{font:inherit; font-size:12.5px; padding:5px 8px; border-radius:7px; border:1px solid var(--line); background:var(--surface); color:var(--ink); max-width:260px}
+.fm-msg{padding:8px 16px; font-size:13px; color:var(--muted); min-height:18px; border-bottom:1px solid var(--line)}
+.fm-msg.ok{color:var(--ok); background:var(--ok-soft)}
+.fm-msg.err{color:var(--bad); background:var(--bad-soft)}
+.fm-pags{overflow:auto; padding:12px; display:grid; gap:14px; justify-content:center; background:var(--bg)}
+.fm-pag{position:relative; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.fm-pag canvas{display:block}
+.fm-ck{position:absolute; padding:0; margin:0; border:1px solid transparent; background:rgba(31,111,235,.07); color:#000; font:700 12px/1 Arial,sans-serif; cursor:pointer; border-radius:2px; display:flex; align-items:center; justify-content:center}
+.fm-ck:hover{border-color:#1f6feb; background:rgba(31,111,235,.16)}
+.fm-ck[aria-pressed="true"]{background:rgba(31,111,235,.12); color:#000; border-color:transparent}
+.fm-ck:focus-visible{outline:2px solid #1f6feb; outline-offset:1px}
+.fm-tx{position:absolute; border:1px solid rgba(31,111,235,.35); background:rgba(31,111,235,.06); color:#000; font-family:Arial,sans-serif; padding:0 3px; text-align:center; border-radius:2px}
+.fm-tx.fm-calc{background:#fff8e0; border-color:#e0c060; font-weight:700}
+.fm-tx.fm-fijo{background:transparent; border-color:transparent}
+.fm-it{display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--line)}
+.fm-ok{color:var(--ok); font-weight:600}
+@media (max-width:640px){ .fm-fondo{padding:0} .fm-ven{border-radius:0} }
+
 .ed-f select,.ed-f input{width:100%; min-width:0; box-sizing:border-box; font:inherit; font-size:13px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink)}
 .ed-list{margin:0; padding-left:18px; font-size:12px; display:grid; gap:3px}
 .ed-list button,.ed .lnk{font:inherit; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; font-weight:600; text-decoration:underline; text-underline-offset:2px}
@@ -3508,7 +3535,7 @@ async function descargarDxf(){
 const TIPOS_FORM = [
   ['1','01 · Vivienda unifamiliar'], ['2','02 · Vivienda multifamiliar'], ['4','04 · Oficinas / establecimientos educacionales'],
   ['5','05 · Negocios / centros de compras / galerías'], ['6','06 · Cine / teatro / centro cultural / museo'], ['8','08 · Garajes / cocheras'],
-  ['9','09 · Mercados / supermercados'], ['10','10 · Hoteles / geriátricos'], ['13','13'], ['14','14 · Industria / fábrica / taller'],
+  ['9','09 · Mercados / supermercados'], ['10','10 · Hoteles / geriátricos'], ['13','13 · Bancos'], ['14','14 · Industria / fábrica / taller'],
   ['15','15 · Depósitos'], ['16','16 · Hospital / sanatorio / clínica'], ['17','17 · Consultorio / laboratorio'], ['18','18 · Estación de servicio'],
 ];
 const ACI_ED = {1:'#d62828',2:'#c99a00',3:'#2a9d5c',4:'#1fa5b8',5:'#2f5fd0',6:'#b0379b',7:'#1b2733',8:'#8a96a3',9:'#b9c2cb',30:'#e07b1f',52:'#8a5a2b',104:'#7b3fa0',150:'#4aa3df',200:'#888',220:'#888',32:'#999',204:'#2f5fd0'};
@@ -3541,7 +3568,7 @@ function edCargar(txt){
 function edIniciar(){
   state.ed = { txt:null, decl:new Map(), undo:[], herr:'sel', sel:null, camino:[], A:null, views:{}, vista:'modelo', planta:null, tipoDef:'', nformDef:'1',
                capasOn:{ muros:false, mensura:true, textos:true, otras:true }, obra:null, calcar:null,
-               pherr:'sel', psel:null, pcam:[], pcolor:7, ptxt:null, parr:null };
+               pherr:'sel', psel:null, pcam:[], pcolor:7, ptxt:null, parr:null, formularios:new Map() };
   edCargar(state.dxfTxt);
 }
 const edPolys = () => state.ed.sup.filter(p => p.planta === state.ed.planta);
@@ -4080,7 +4107,8 @@ function edLateral(){
         html += `<label class="ed-chk"><input type="checkbox" id="edDec" ${dec ? 'checked' : ''}> Superficie a declarar (alta)</label>`;
         if (dec) html += `
           <label class="ed-f">Tipo de formulario (TIPO_FORM)<select id="edTipo"><option value="">Elegí el destino…</option>${TIPOS_FORM.map(([v, t]) => `<option value="${v}" ${dec.tipo === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-          <label class="ed-f">Nº de formulario (Nº_FORM)<input id="edNform" inputmode="numeric" value="${esc(dec.nform)}"></label>`;
+          <label class="ed-f">Nº de formulario (Nº_FORM)<input id="edNform" inputmode="numeric" value="${esc(dec.nform)}"></label>
+          ${dec.tipo && String(dec.nform).trim() && FORM_ARCHIVO[dec.tipo] ? `<button type="button" class="tb" data-form="${esc(formClave(dec))}">${ed.formularios.get(formClave(dec))?.listo ? 'Revisar el formulario' : 'Completar el formulario'} ${esc(dec.tipo.padStart(2, '0'))}</button>` : ''}`;
       } else if (alta) html += `<p class="ed-s">Solo la superficie construida (cubierta, semicubierta y otras computables) se puede declarar.</p>`;
       else html += `<p class="ed-s">Lleva el bloque <b>${Bloques.EMPADRONADO.has(p.color) ? 'form_empadronado' : Bloques.DESCUBIERTO.has(p.color) ? 'form_descubierto' : 'ninguno (no se computa)'}</b>.</p>`;
       html += `</div>`;
@@ -4100,6 +4128,7 @@ function edLateral(){
         <div class="pill ${cierra ? 'ok' : 'warn'}">${!decl.length ? 'Todavía no marcaste polígonos' : cierra ? 'Cierra dentro de la tolerancia' : 'No cierra: revisá los polígonos marcados'}</div>
         ${decl.length ? `<ol class="ed-list">${decl.map((x, i) => `<li><button type="button" data-h="${x.p.h}">Polígono ${i + 1}</button> · ${f(x.p.area)} m² · ${Engine.NOMBRE_PLANTA(x.p.planta)} · form ${esc(x.d.tipo || '¿?')}/${esc(x.d.nform || '¿?')}</li>`).join('')}</ol>` : ''}
       </div>`;
+      html += edCardFormularios();
       const S = edSugerencias();
       ed._S = S;
       const uc = (state.cert?.unidades || []).map(u => `${f(u.sup)} m²${u.antig ? ' (' + esc(u.antig) + ')' : ''}${u.destino ? ' · ' + esc(u.destino.toLowerCase()) : ''}`);
@@ -4134,6 +4163,7 @@ function edLateral(){
   if ($('bDxf')) $('bDxf').onclick = descargarDxfEditor;
   if ($('edFicha')) $('edFicha').onclick = edFicha;
   if (ed.vista === 'papel') edCardPapelEventos();
+  edCardFormulariosEventos();
   if ($('edExp')) $('edExp').onchange = e => {
     const v = e.target.value.trim(); if (!v) return;
     try { const t = Ficha.expediente(ed.txt, v); ed.undo.push({ txt: ed.txt, decl: new Map(ed.decl) }); edCargar(t); ed.expediente = v; edDibujar(); $('edFichaSt').textContent = 'Nº de expediente actualizado en la ficha.'; }
@@ -4466,6 +4496,304 @@ function fichaPdf(){
     evento('ficha-pdf', 'Ficha descargada en PDF');
   } catch(e){ if (st) st.textContent = 'No se pudo generar el PDF: ' + (e.message || e); console.error(e); }
 }
+
+/* --- formularios de avalúo de AGIP: se completan en la página y se descargan como el PDF impreso --- */
+// Los PDF originales van junto a la página (carpeta formularios/). Sus cálculos de puntaje y categoría y su
+// validación ("GUARDAR FORM") son los scripts del propio formulario, que se ejecutan acá con un intérprete mínimo.
+const FORM_ARCHIVO = { '1': 'Formulario_01', '1d': 'Formulario_01_descriptivo', '2': 'Formulario_02', '4': 'Formulario_04', '5': 'Formulario_05', '6': 'Formulario_06',
+  '8': 'Formulario_08', '9': 'Formulario_09', '10': 'Formulario_10', '13': 'Formulario_13', '14': 'Formulario_14', '15': 'Formulario_15', '16': 'Formulario_16', '17': 'Formulario_17', '18': 'Formulario_18' };
+const FORM_BYTES = {};
+const PDFLIB_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
+let pdfLibCarga = null;
+function cargarPdfLib(){
+  if (window.PDFLib) return Promise.resolve();
+  return pdfLibCarga ||= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = PDFLIB_URL; s.onload = ok; s.onerror = () => { pdfLibCarga = null; mal(new Error('no se pudo cargar el generador de PDF')); }; document.head.appendChild(s); });
+}
+async function formBytes(archivo){
+  if (!FORM_BYTES[archivo]) {
+    const r = await fetch('formularios/' + archivo + '.pdf');
+    if (!r.ok) throw new Error('no se encontró formularios/' + archivo + '.pdf');
+    FORM_BYTES[archivo] = new Uint8Array(await r.arrayBuffer());
+  }
+  return FORM_BYTES[archivo];
+}
+const formClave = d => d.tipo + '|' + String(d.nform).trim();
+const formVariante = (ed, d) => ed.formularios.get(formClave(d))?.variante || d.tipo;
+
+// intérprete de los scripts de Acrobat que usan los formularios (getField().value / display, app.alert, this.print, AF…)
+function formMotor(M){
+  const display = { visible: 0, hidden: 1, noPrint: 2, noView: 3 };
+  const campo = n => {
+    const c = M.campos[n];
+    if (!c) return { value: '', display: 0 };
+    return {
+      name: n,
+      get value(){ return c.tipo === 'text' && String(c.valor).trim() !== '' && !isNaN(+c.valor) ? +c.valor : c.valor; },
+      set value(v){ c.valor = v == null ? '' : String(v); },
+      get valueAsString(){ return String(c.valor); },
+      get display(){ return c.display; }, set display(v){ c.display = +v; },
+    };
+  };
+  const doc = { getField: campo, print(){ M.imprimir = true; }, calculateNow(){}, resetForm(){ formLimpiar(M); } };
+  const app = { alert(m){ M.alertas.push(typeof m === 'object' && m ? m.cMsg : String(m)); }, beep(){} };
+  const num = (v, d) => { const x = +String(v).replace(',', '.'); return isFinite(x) ? x.toFixed(d) : v; };
+  const lib = {
+    app, display, util: { printf: (f, ...a) => a.join(' ') },
+    AFNumber_Format: (d) => { if (M.ev && String(M.ev.value).trim() !== '') M.ev.value = num(M.ev.value, d); },
+    AFNumber_Keystroke: () => {},
+    AFRange_Validate: (bGT, nGT, bLT, nLT) => { const ev = M.ev; if (!ev || String(ev.value).trim() === '') return; const v = +ev.value;
+      if ((bGT && v < nGT) || (bLT && v > nLT)) { app.alert(`El valor debe estar entre ${nGT} y ${nLT}.`); ev.rc = false; } },
+    Number, String, Math, isNaN, parseInt, parseFloat, Array, Object, Boolean, JSON, Date,
+  };
+  // las variables sueltas de los scripts quedan dentro de este ámbito y no tocan las de la página
+  const ambito = new Proxy({}, {
+    has: () => true,
+    get: (t, k) => k === Symbol.unscopables ? undefined : k in t ? t[k] : k === 'event' ? M.ev : lib[k],
+    set: (t, k, v) => { if (k === 'event') M.ev = v; else t[k] = v; return true; },
+  });
+  return (js, ev) => {
+    M.ev = ev || null;
+    try { new Function('ambito', 'with (ambito) {\n' + js + '\n}').call(doc, ambito); }
+    catch(e){ console.warn('Script del formulario:', e); }
+    const r = M.ev; M.ev = null; return r;
+  };
+}
+function formEvento(valor){
+  const ev = { rc: true, cambio: false, _v: valor };
+  Object.defineProperty(ev, 'value', { get(){ return this._v; }, set(v){ this._v = v; this.cambio = true; } });
+  return ev;
+}
+function formCalcular(M){
+  for (let vuelta = 0; vuelta < 2; vuelta++) for (const n of M.orden) {
+    const c = M.campos[n]; const js = c?.acciones?.Calculate; if (!js) continue;
+    const ev = M.correr(js.join('\n'), formEvento(c.valor));
+    if (ev && ev.cambio) c.valor = ev.value == null ? '' : String(ev.value);
+  }
+}
+function formLimpiar(M){
+  for (const c of Object.values(M.campos)) { c.valor = c.inicial; c.display = c.displayInicial; }
+  if (M.campoForm && M.nform) M.campos[M.campoForm].valor = String(M.nform);
+  formCalcular(M);
+}
+function formMostrado(c){
+  if (c.tipo !== 'text') return c.valor;
+  const fm = (c.acciones?.Format || []).join('\n').match(/AFNumber_Format\((\d+)/);
+  return fm && String(c.valor).trim() !== '' && isFinite(+c.valor) ? (+c.valor).toFixed(+fm[1]) : c.valor;
+}
+
+async function formAbrir(clave){
+  const ed = state.ed;
+  const [tipo, nform] = clave.split('|');
+  const reg = ed.formularios.get(clave) || { tipo, nform, variante: tipo, valores: null, listo: false };
+  ed.formularios.set(clave, reg);
+  const archivo = FORM_ARCHIVO[reg.variante];
+  if (!archivo) { edHint('No hay formulario cargado para el tipo ' + tipo + '.'); return; }
+  const cap = $('formVent') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'formVent', className: 'fm-fondo' }));
+  cap.hidden = false; document.body.classList.add('fm-abierto');
+  cap.innerHTML = `<div class="fm-ven" role="dialog" aria-modal="true" aria-label="Formulario de avalúo">
+    <div class="fm-cab"><div><div class="ed-k">Formulario de avalúo · Nº_FORM ${esc(nform)}</div><div class="fm-tit" id="fmTit">Cargando…</div></div>
+      <div class="fm-acc">${tipo === '1' ? `<select id="fmVar" class="fm-sel"><option value="1" ${reg.variante === '1' ? 'selected' : ''}>01 · Vivienda unifamiliar</option><option value="1d" ${reg.variante === '1d' ? 'selected' : ''}>01 · Descriptivo (casa velatoria y casos restantes)</option></select>` : ''}
+        <button type="button" class="tb" id="fmLimpiar">Limpiar</button>
+        <button type="button" class="tb primario" id="fmGuardar">Validar y descargar PDF</button>
+        <button type="button" class="tb" id="fmCerrar" aria-label="Cerrar">Cerrar</button></div></div>
+    <div class="fm-msg" id="fmMsg" role="status"></div>
+    <div class="fm-pags" id="fmPags"></div></div>`;
+  $('fmCerrar').onclick = formCerrar;
+  cap.onkeydown = e => { if (e.key === 'Escape') formCerrar(); };
+  if ($('fmVar')) $('fmVar').onchange = e => { reg.variante = e.target.value; reg.valores = null; reg.listo = false; formAbrir(clave); };
+  try {
+    const bytes = await formBytes(archivo);
+    const pdf = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+    const fo = await pdf.getFieldObjects() || {};
+    const co = await pdf.getCalculationOrderIds() || [];
+    const M = { bytes, archivo, campos: {}, alertas: [], nform, orden: [] };
+    const porId = {};
+    for (const [n, lista] of Object.entries(fo)) {
+      const ws = lista.filter(x => x.rect && x.page >= 0);
+      const c = { nombre: n, tipo: (ws[0] || lista[0]).type, widgets: ws, acciones: {}, valor: 'Off', display: 0 };
+      lista.forEach(x => { porId[x.id] = n; if (x.actions) Object.assign(c.acciones, x.actions); });
+      if (c.tipo === 'radiobutton') c.valor = (ws.find(w => w.value && w.value !== 'Off' && w.value === w.exportValues) || {}).exportValues || 'Off';
+      else if (c.tipo === 'checkbox') c.valor = ws.some(w => w.value && w.value !== 'Off') ? (ws[0].exportValues || 'Yes') : 'Off';
+      else c.valor = ws[0]?.value ?? lista[0].value ?? '';
+      if (Array.isArray(c.valor)) c.valor = c.valor[0] || '';
+      c.display = ws.length && ws.every(w => w.hidden) ? 1 : 0;
+      c.inicial = c.valor; c.displayInicial = c.display;
+      M.campos[n] = c;
+    }
+    M.orden = co.map(id => porId[id]).filter(Boolean);
+    Object.values(M.campos).forEach(c => { if (c.acciones.Calculate && !M.orden.includes(c.nombre)) M.orden.push(c.nombre); });
+    M.campoForm = Object.keys(M.campos).find(n => /(^|_)(N_)?FORM$/i.test(n) && M.campos[n].tipo === 'text') || (M.campos.F13_0 ? 'F13_0' : null);
+    M.correr = formMotor(M);
+    if (reg.valores) { for (const [n, v] of Object.entries(reg.valores)) if (M.campos[n]) { M.campos[n].valor = v.valor; M.campos[n].display = v.display; } }
+    else if (M.campoForm) M.campos[M.campoForm].valor = String(nform);
+    formCalcular(M);
+    reg.M = M;
+    const tit = (await (await pdf.getPage(1)).getTextContent()).items.map(i => i.str).join(' ').match(/CARACTER[IÍ]STICAS\s*-?\s*([^()]+\(?[^)]*\)?)/i);
+    $('fmTit').textContent = tit ? tit[1].replace(/\s+/g, ' ').trim() : archivo.replace(/_/g, ' ');
+    // páginas: la imagen del formulario y encima los casilleros
+    const cont = $('fmPags'), ancho = Math.min(920, cont.clientWidth - 24);
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const pag = await pdf.getPage(i), v0 = pag.getViewport({ scale: 1 }), esc2 = ancho / v0.width, vp = pag.getViewport({ scale: esc2 });
+      const caja = document.createElement('div'); caja.className = 'fm-pag'; caja.style.width = vp.width + 'px'; caja.style.height = vp.height + 'px';
+      const cv = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = vp.width * dpr; cv.height = vp.height * dpr; cv.style.width = vp.width + 'px'; cv.style.height = vp.height + 'px';
+      caja.appendChild(cv); cont.appendChild(caja);
+      await pag.render({ canvasContext: cv.getContext('2d'), viewport: pag.getViewport({ scale: esc2 * dpr }), annotationMode: pdfjsLib.AnnotationMode ? pdfjsLib.AnnotationMode.DISABLE : 0 }).promise;
+      for (const c of Object.values(M.campos)) for (const w of c.widgets) {
+        if (w.page !== i - 1 || c.tipo === 'button' || /Aclaraci/i.test(c.nombre)) continue;
+        const r = vp.convertToViewportRectangle(w.rect), x = Math.min(r[0], r[2]), y = Math.min(r[1], r[3]), wd = Math.abs(r[2] - r[0]), ht = Math.abs(r[3] - r[1]);
+        if (x < -1 || y < -1 || x + wd > vp.width + 1 || y + ht > vp.height + 1) continue; // copias fuera de la hoja
+        let el;
+        if (c.tipo === 'checkbox' || c.tipo === 'radiobutton') {
+          el = document.createElement('button'); el.type = 'button'; el.className = 'fm-ck' + (c.tipo === 'radiobutton' ? ' fm-rd' : '');
+          el.onclick = () => formMarcar(M, c, w);
+        } else {
+          el = document.createElement('input'); el.className = 'fm-tx'; el.style.fontSize = Math.max(8, ht * .62) + 'px';
+          const calc = !!c.acciones.Calculate || /^Hoja_/.test(c.nombre);
+          if (calc) { el.readOnly = true; el.tabIndex = -1; el.classList.add(/^Hoja_/.test(c.nombre) ? 'fm-fijo' : 'fm-calc'); }
+          else el.onchange = () => formTexto(M, c, el.value);
+        }
+        el.dataset.campo = c.nombre; el.dataset.exp = w.exportValues || '';
+        Object.assign(el.style, { left: x + 'px', top: y + 'px', width: wd + 'px', height: ht + 'px' });
+        el.title = c.nombre;
+        caja.appendChild(el);
+      }
+    }
+    formRefrescar(M);
+    $('fmLimpiar').onclick = () => { formLimpiar(M); formRefrescar(M); formMsg(''); };
+    $('fmGuardar').onclick = () => formGuardar(clave);
+    formMsg(reg.listo ? 'Este formulario ya se descargó. Si cambiás algo, volvé a descargarlo.' : 'Marcá las características de la construcción. El puntaje y la categoría se calculan solos.', reg.listo ? 'ok' : '');
+    $('fmGuardar').focus({ preventScroll: true });
+  } catch(e){ console.error(e); formMsg('No se pudo abrir el formulario: ' + (e.message || e), 'err'); $('fmTit').textContent = archivo.replace(/_/g, ' '); }
+}
+function formMsg(t, cls){ const m = $('fmMsg'); if (!m) return; m.textContent = t; m.className = 'fm-msg' + (cls ? ' ' + cls : ''); }
+function formGuardarValores(M){
+  const reg = [...state.ed.formularios.values()].find(r => r.M === M); if (!reg) return;
+  reg.valores = Object.fromEntries(Object.entries(M.campos).map(([n, c]) => [n, { valor: c.valor, display: c.display }]));
+}
+function formMarcar(M, c, w){
+  const exp = w.exportValues || 'Yes';
+  c.valor = c.valor === exp ? 'Off' : exp;
+  const js = c.acciones.Action || c.acciones['Mouse Up'] || c.acciones.MouseUp;
+  if (js) M.correr(js.join('\n'), formEvento(c.valor));
+  formCalcular(M); formRefrescar(M); formMsg('');
+  const reg = [...state.ed.formularios.values()].find(r => r.M === M); if (reg) reg.listo = false;
+}
+function formTexto(M, c, v){
+  const val = c.acciones.Validate;
+  if (val) { M.alertas = []; const ev = M.correr(val.join('\n'), formEvento(v)); if (ev && ev.rc === false) { formMsg(M.alertas.join(' ') || 'Valor no válido.', 'err'); formRefrescar(M); return; } }
+  c.valor = v; formCalcular(M); formRefrescar(M); formMsg('');
+}
+function formRefrescar(M){
+  for (const el of document.querySelectorAll('#fmPags [data-campo]')) {
+    const c = M.campos[el.dataset.campo]; if (!c) continue;
+    el.style.visibility = c.display === 1 || c.display === 3 ? 'hidden' : '';
+    if (el.tagName === 'BUTTON') { const on = c.valor === (el.dataset.exp || 'Yes'); el.setAttribute('aria-pressed', on); el.textContent = on ? '✕' : ''; }
+    else if (document.activeElement !== el) el.value = formMostrado(c);
+  }
+  formGuardarValores(M);
+}
+async function formGuardar(clave){
+  const reg = state.ed.formularios.get(clave), M = reg?.M; if (!M) return;
+  // la validación es la del botón "GUARDAR FORM" del propio formulario
+  const boton = Object.values(M.campos).find(c => c.tipo === 'button' && c.acciones.Action && /GUARDAR/i.test(c.nombre));
+  M.alertas = []; M.imprimir = !boton;
+  if (boton) M.correr(boton.acciones.Action.join('\n'), formEvento(''));
+  if (!M.imprimir) { formMsg(M.alertas.join(' ') || 'El formulario no pasó la validación.', 'err'); return; }
+  formMsg('Validado. Generando el PDF…', 'ok');
+  try {
+    await cargarPdfLib();
+    const campos = Object.fromEntries(Object.entries(M.campos).map(([n, c]) => [n, { ...c, mostrado: formMostrado(c) }]));
+    const bytes = await formPdfImpreso(window.PDFLib, M.bytes, campos);
+    const nombre = `${M.archivo}_N${reg.nform}${state.c3d?.res?.smp ? '_' + state.c3d.res.smp : ''}.pdf`.replace(/[^\w.-]+/g, '_');
+    guardar(nombre, new Blob([bytes], { type: 'application/pdf' }), 'fmMsg');
+    reg.listo = true;
+    setTimeout(() => formMsg(`Listo: se descargó ${nombre}. Ya podés cerrar y seguir con la ficha parcelaria.`, 'ok'), 400);
+    evento('formulario-pdf', 'Formulario de avalúo descargado');
+    edLateral();
+  } catch(e){ console.error(e); formMsg('No se pudo generar el PDF: ' + (e.message || e), 'err'); }
+}
+function formCerrar(){ const c = $('formVent'); if (c) { c.hidden = true; c.innerHTML = ''; } document.body.classList.remove('fm-abierto'); edLateral(); }
+// tarjeta del panel: un formulario por cada par TIPO_FORM / Nº_FORM declarado
+function edCardFormularios(){
+  const ed = state.ed;
+  const pares = new Map();
+  for (const [h, d] of ed.decl) { if (!d.tipo || !String(d.nform).trim()) continue; const k = formClave(d); const p = ed.sup.find(s => s.h === h); const x = pares.get(k) || { d, area: 0, n: 0 }; x.area += p ? p.area : 0; x.n++; pares.set(k, x); }
+  if (!pares.size) return '';
+  let html = `<div class="ed-card"><div class="ed-k">Formularios de avalúo</div>`;
+  for (const [k, x] of pares) {
+    const reg = ed.formularios.get(k), arch = FORM_ARCHIVO[reg?.variante || x.d.tipo];
+    html += `<div class="fm-it"><div><b>${arch ? arch.replace('Formulario_', 'Form. ').replace('_descriptivo', ' descriptivo') : 'Tipo ' + esc(x.d.tipo)}</b> · Nº ${esc(x.d.nform)}<div class="ed-s">${x.n} polígono${x.n > 1 ? 's' : ''} · ${x.area.toFixed(2).replace('.', ',')} m² · ${reg?.listo ? '<span class="fm-ok">PDF descargado</span>' : 'pendiente'}</div></div>
+      ${arch ? `<button type="button" class="tb" data-form="${esc(k)}">${reg?.listo ? 'Revisar' : 'Completar'}</button>` : '<span class="ed-s">sin formulario</span>'}</div>`;
+  }
+  const todos = [...pares.keys()].every(k => ed.formularios.get(k)?.listo);
+  html += `<div class="ed-s">Se marcan las características de la construcción; el puntaje, la categoría y la validación son los del formulario de AGIP. El PDF sale como el impreso: sin botones ni la aclaración en rojo.</div>
+    <button type="button" class="tb ${todos ? 'primario' : ''}" id="edIrFicha">Seguir con la ficha parcelaria</button></div>`;
+  return html;
+}
+function edCardFormulariosEventos(){
+  document.querySelectorAll('#edSide [data-form]').forEach(b => b.onclick = () => formAbrir(b.dataset.form));
+  if ($('edIrFicha')) $('edIrFicha').onclick = () => { edVista('papel'); $('edWrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+}
+
+// Arma el PDF "impreso" del formulario: dibuja en la hoja la apariencia de cada casillero marcado y el texto de
+// cada campo, y quita los campos, botones, scripts y la aclaración en rojo (lo mismo que imprimir a PDF).
+async function formPdfImpreso(L, bytes, campos){
+  const { PDFDocument, PDFName, PDFDict, PDFArray, PDFRef, PDFString, PDFHexString, PDFNumber, StandardFonts, rgb,
+    pushGraphicsState, popGraphicsState, concatTransformationMatrix, drawObject } = L;
+  const doc = await PDFDocument.load(bytes);
+  const ctx = doc.context, helv = await doc.embedFont(StandardFonts.Helvetica);
+  const N = s => PDFName.of(s);
+  const get = (d, k) => { const v = d.get(N(k)); return v instanceof PDFRef ? ctx.lookup(v) : v; };
+  const txt = v => v instanceof PDFString || v instanceof PDFHexString ? v.decodeText() : v ? String(v) : '';
+  const heredado = (d, k) => { for (let x = d, i = 0; x && i < 20; x = get(x, 'Parent'), i++) { const v = get(x, k); if (v !== undefined) return v; } };
+  const nombre = d => { const ps = []; for (let x = d, i = 0; x && i < 20; x = get(x, 'Parent'), i++) { const t = get(x, 'T'); if (t) ps.unshift(txt(t)); } return ps.join('.'); };
+  for (const page of doc.getPages()) {
+    const annots = get(page.node, 'Annots');
+    if (!(annots instanceof PDFArray)) continue;
+    const quedan = [];
+    for (let i = 0; i < annots.size(); i++) {
+      const ref = annots.get(i), w = ref instanceof PDFRef ? ctx.lookup(ref) : ref;
+      if (!(w instanceof PDFDict) || txt(get(w, 'Subtype')).replace('/', '') !== 'Widget') { quedan.push(ref); continue; }
+      const n = nombre(w), c = campos[n] || campos[n.split('.').pop()];
+      const flags = get(w, 'F')?.asNumber?.() ?? 0;
+      // no se imprimen: botones, la aclaración, los campos ocultos y los que no tienen la marca de impresión
+      if (!c || c.tipo === 'button' || /Aclaraci/i.test(n) || c.display === 1 || c.display === 3 || !(flags & 4)) continue;
+      const rect = get(w, 'Rect').asArray().map(x => x.asNumber());
+      const x0 = Math.min(rect[0], rect[2]), y0 = Math.min(rect[1], rect[3]), ww = Math.abs(rect[2] - rect[0]), hh = Math.abs(rect[3] - rect[1]);
+      if (c.tipo === 'checkbox' || c.tipo === 'radiobutton') {
+        const ap = get(w, 'AP'), nAp = ap && get(ap, 'N');
+        const estados = nAp instanceof PDFDict ? nAp.keys().map(k => k.asString().replace('/', '')) : [];
+        const on = estados.find(s => s !== 'Off');
+        const marcado = c.tipo === 'checkbox' ? c.valor !== 'Off' : c.valor === on;
+        if (!marcado || !on) continue;
+        const sref = nAp.get(N(on));
+        if (sref instanceof PDFRef) {
+          const st = ctx.lookup(sref), bb = get(st.dict, 'BBox')?.asArray().map(x => x.asNumber()) || [0, 0, ww, hh];
+          const sx = (bb[2] - bb[0]) ? ww / (bb[2] - bb[0]) : 1, sy = (bb[3] - bb[1]) ? hh / (bb[3] - bb[1]) : 1;
+          const xo = page.node.newXObject('FormAp', sref);
+          page.pushOperators(pushGraphicsState(), concatTransformationMatrix(sx, 0, 0, sy, x0 - bb[0] * sx, y0 - bb[1] * sy), drawObject(xo), popGraphicsState());
+        } else page.drawText('X', { x: x0 + ww / 2 - 3, y: y0 + hh / 2 - 3.5, size: Math.min(10, hh), font: helv, color: rgb(0, 0, 0) });
+      } else {
+        const v = String(c.mostrado ?? c.valor ?? '');
+        if (!v.trim()) continue;
+        const da = txt(heredado(w, 'DA')), m = da.match(/([\d.]+)\s+Tf/);
+        let size = m && +m[1] > 0 ? +m[1] : Math.min(10, hh * .7);
+        while (size > 4 && helv.widthOfTextAtSize(v, size) > ww - 2) size -= .5;
+        const q = heredado(w, 'Q')?.asNumber?.() ?? 0, tw = helv.widthOfTextAtSize(v, size);
+        const x = q === 1 ? x0 + (ww - tw) / 2 : q === 2 ? x0 + ww - tw - 2 : x0 + 2;
+        page.drawText(v, { x, y: y0 + (hh - size * .72) / 2, size, font: helv, color: rgb(0, 0, 0) });
+      }
+    }
+    page.node.set(N('Annots'), ctx.obj(quedan));
+  }
+  // sin formulario ni scripts
+  const cat = doc.catalog;
+  cat.delete(N('AcroForm')); cat.delete(N('OpenAction'));
+  const names = get(cat, 'Names'); if (names instanceof PDFDict) names.delete(N('JavaScript'));
+  return await doc.save();
+}
+
 
 /* ---------- Informe ---------- */
 function smp(c){
