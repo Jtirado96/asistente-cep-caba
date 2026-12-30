@@ -2539,7 +2539,7 @@ if (typeof module !== 'undefined') module.exports = Editor;
 const Ficha = (() => {
   const ESCALAS = [100, 125, 150, 200, 250, 300, 400, 500, 600, 750, 1000, 1250, 1500, 2000, 2500, 3000, 4000, 5000];
   const CAPA_CAR = '01-P-PLANO-CARATULA', CAPA_MED = '03-P-MEDIDAS-PARCELA';
-  const OCUPA = 0.6; // fracción de la ventana que ocupa la parcela
+  const OCUPA = 0.7; // fracción de la ventana que ocupa la parcela
 
   // ---------- geometría ----------
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b) => [a[0] + b[0], a[1] + b[1]], mul = (a, k) => [a[0] * k, a[1] * k];
@@ -2605,7 +2605,7 @@ const Ficha = (() => {
       if (sec === 'ENTITIES') {
         const e = { tipo: v.trim(), ini: i, fin: k, g, capa: (val(8) || '0').toUpperCase(), papel: val(67) === '1' };
         r.ents.push(e);
-        if (e.tipo === 'INSERT' && !e.papel && /PARCELA_SURGENTE/i.test(val(2) || '')) r.nparc = [+val(10), +val(20)];
+        if (e.tipo === 'INSERT' && !e.papel && /PARCELA_SURGENTE/i.test(val(2) || '')) { r.nparc = [+val(10), +val(20)]; r.nparcEsc = Math.abs(+val(41) || 1); r.nparcBloque = val(2); }
         if ((e.tipo === 'TEXT' || e.tipo === 'MTEXT' || e.tipo === 'INSERT') && !e.papel && /PUERTA/i.test(e.capa)) (r.puertas ||= []).push([+val(10), +val(20)]);
         if ((e.tipo === 'TEXT' || e.tipo === 'MTEXT') && !e.papel && /CALLE/i.test(e.capa)) {
           const p = [+val(10), +val(20)]; p.nombre = (val(1) || '').replace(/\\[A-Za-z][^;]*;|[{}]/g, '').trim().toUpperCase();
@@ -2624,6 +2624,44 @@ const Ficha = (() => {
   }
 
   // ---------- armado ----------
+
+  // radio del círculo verde (color 3) de un bloque; si no hay verde, el mayor
+  function radioBloque(L, nombre) {
+    if (!nombre) return 0;
+    let en = false, verde = 0, mayor = 0;
+    for (let i = 0; i + 1 < L.length; i += 2) {
+      if (L[i].trim() !== '0') continue;
+      const t = L[i + 1].trim();
+      if (t === 'BLOCK') { let nm = ''; for (let k = i + 2; k + 1 < L.length && L[k].trim() !== '0'; k += 2) if (L[k].trim() === '2') { nm = L[k + 1].trim(); break; } en = nm.toUpperCase() === nombre.toUpperCase(); continue; }
+      if (t === 'ENDBLK') { if (en) break; continue; }
+      if (en && t === 'CIRCLE') {
+        let rr = 0, col = null;
+        for (let k = i + 2; k + 1 < L.length && L[k].trim() !== '0'; k += 2) { const c = L[k].trim(); if (c === '40') rr = +L[k + 1]; if (c === '62') col = +L[k + 1]; }
+        if (col === 3) verde = Math.max(verde, rr); mayor = Math.max(mayor, rr);
+      }
+    }
+    return verde || mayor;
+  }
+  // semicubierta: las dos diagonales más largas, de vértice a vértice, que se cruzan y quedan dentro del polígono
+  function cruzSemi(an) {
+    const m = an.length; if (m < 4) return null;
+    const cruza = (a, b, c, d2) => { const o = (p, q, r2) => (q[0] - p[0]) * (r2[1] - p[1]) - (q[1] - p[1]) * (r2[0] - p[0]); const d1 = o(a, b, c), dd2 = o(a, b, d2), d3 = o(c, d2, a), d4 = o(c, d2, b); return d1 * dd2 < -1e-12 && d3 * d4 < -1e-12; };
+    const valida = (i, j) => {
+      const a = an[i], b = an[j];
+      for (let k = 0; k < m; k++) { const k2 = (k + 1) % m; if (k === i || k === j || k2 === i || k2 === j) continue; if (cruza(a, b, an[k], an[k2])) return false; }
+      return [0.25, 0.5, 0.75].every(t => dentro(add(a, mul(sub(b, a), t)), an));
+    };
+    const diag = [];
+    for (let i = 0; i < m; i++) for (let j = i + 2; j < m; j++) { if (i === 0 && j === m - 1) continue; if (valida(i, j)) diag.push([an[i], an[j], len(sub(an[j], an[i]))]); }
+    let mejor = null;
+    for (let x = 0; x < diag.length; x++) for (let y = x + 1; y < diag.length; y++) {
+      const [a, b, la] = diag[x], [c, d2, lb] = diag[y];
+      if (!cruza(a, b, c, d2)) continue;
+      const v = Math.min(la, lb) * 2 + la + lb;
+      if (!mejor || v > mejor.v) mejor = { v, s: [[a, b], [c, d2]] };
+    }
+    return mejor && mejor.s;
+  }
   // d: { parcela: anillo DXF (CABA), estudio: anillo Ciudad 3D (CABA), vecinos: [{ num, anillo }], manzana: anillo (CABA) }
   function generar(txt, d) {
     const r = leer(txt);
@@ -2692,7 +2730,10 @@ const Ficha = (() => {
     // contorno
     ent('LWPOLYLINE', CAPA_CAR, 1, [['100', 'AcDbPolyline'], ['90', P.length], ['70', 1], ['43', 0], ...P.flatMap(p => [['10', p[0]], ['20', p[1]]])]);
     // círculo de la parcela (alrededor del número)
-    const cNp = T(r.nparc || centroPar), rNp = 0.0068;
+    // mismo radio que el círculo verde del bloque PARCELA_SURGENTE del dibujo, para que calcen
+    const rBloq = r.nparc ? radioBloque(r.L, r.nparcBloque) : 0;
+    const rNpM = rBloq ? rBloq * r.nparcEsc : 0.0068 * N;
+    const cNp = T(r.nparc || centroPar), rNp = rNpM / N;
     const circNp = circulo(CAPA_CAR, 3, cNp, rNp);
     // superficies de planta baja y proyecciones de la planta superior (RT 19.4.4)
     const eLO = uni(sub(par[(iA + 1) % n], par[iA])); // dirección de la L.O.
@@ -2732,7 +2773,7 @@ const Ficha = (() => {
       const out = []; for (let k = 0; k + 1 < ts.length; k += 2) out.push([add(p, mul(u, ts[k])), add(p, mul(u, ts[k + 1]))]);
       return out;
     };
-    const nparcM = r.nparc || centroPar, rNpM = 0.0068 * N;
+    const nparcM = r.nparc || centroPar;
     // primero las polilíneas de todas las superficies (son los contornos de los rayados)
     for (const sp of sups) if (sp.tipo) sp.obj = ent('LWPOLYLINE', CAPA_CAR, 256, [['100', 'AcDbPolyline'], ['90', sp.verts.length], ['70', 1], ['43', 0], ...vtx(sp.verts)]);
     for (const sp of sups) {
@@ -2745,27 +2786,31 @@ const Ficha = (() => {
       const islas = sups.filter(o => o !== sp && o.obj && Math.abs(area2(o.anillo)) < Math.abs(area2(an)) && dentro(ctr(o.anillo), an));
       const huecos = islas.map(o => ({ verts: o.verts, obj: o.obj }));
       const conCirc = dentro(nparcM, an);
-      if (conCirc) huecos.push({ circulo: true, c: T(nparcM), r: 0.0068, obj: circNp });
+      if (conCirc) huecos.push({ circulo: true, c: T(nparcM), r: rNp, obj: circNp });
       // punto semilla: un punto interior fuera de las islas
       let sem = null;
       for (let k = 0; k < 200 && !sem; k++) {
         const t1 = (k * 0.618) % 1, t2 = (k * 0.382 + 0.5) % 1;
         const a0 = an[0], a1 = an[(1 + k) % an.length], a2 = an[(2 + k) % an.length];
         const q = add(a0, add(mul(sub(a1, a0), t1 * (1 - t2)), mul(sub(a2, a0), t2 * (1 - t1))));
-        if (dentro(q, an) && !islas.some(o => dentro(q, o.anillo)) && !(conCirc && len(sub(q, nparcM)) < 0.0068 * N * 1.2)) sem = q;
+        if (dentro(q, an) && !islas.some(o => dentro(q, o.anillo)) && !(conCirc && len(sub(q, nparcM)) < rNpM * 1.2)) sem = q;
       }
       sem = T(sem || ctr(an));
       if (tipo === 'cubierta') rayado(sp, angLO + 45, 0.0012, huecos, sem);
       else if (tipo === 'precaria') rayado(sp, angLO + 90, 0.0012, huecos, sem);
       else if (tipo === 'semicubierta') {
-        // doble línea cruzada: las diagonales del rectángulo alineado con la L.O. que contiene al polígono
-        const nLO = [-eLO[1], eLO[0]];
-        const pu = an.map(p => p[0] * eLO[0] + p[1] * eLO[1]), pv = an.map(p => p[0] * nLO[0] + p[1] * nLO[1]);
-        const u0 = Math.min(...pu), u1 = Math.max(...pu), v0 = Math.min(...pv), v1 = Math.max(...pv);
-        const P_ = (uu, vv) => add(mul(eLO, uu), mul(nLO, vv));
-        for (const [a, b] of [[P_(u0, v0), P_(u1, v1)], [P_(u0, v1), P_(u1, v0)]]) {
-          const u = uni(sub(b, a));
-          for (const [x, y] of dentroDe(a, u, an)) linea(CAPA_CAR, 256, T(x), T(y));
+        // doble línea cruzada: dos diagonales de vértice a vértice que se cruzan y quedan dentro del polígono
+        const X = cruzSemi(an);
+        if (X) X.forEach(([a, b]) => linea(CAPA_CAR, 256, T(a), T(b)));
+        else {
+          const nLO = [-eLO[1], eLO[0]];
+          const pu = an.map(p => p[0] * eLO[0] + p[1] * eLO[1]), pv = an.map(p => p[0] * nLO[0] + p[1] * nLO[1]);
+          const u0 = Math.min(...pu), u1 = Math.max(...pu), v0 = Math.min(...pv), v1 = Math.max(...pv);
+          const P_ = (uu, vv) => add(mul(eLO, uu), mul(nLO, vv));
+          for (const [a, b] of [[P_(u0, v0), P_(u1, v1)], [P_(u0, v1), P_(u1, v0)]]) {
+            const u = uni(sub(b, a));
+            for (const [x, y] of dentroDe(a, u, an)) linea(CAPA_CAR, 256, T(x), T(y));
+          }
         }
       }
     }
@@ -2874,12 +2919,14 @@ const Ficha = (() => {
         const fr = (frente[i] || frente[ant]) && orden.filter(j => frente[j]).some(j => { const e = uni(sub(par[(j + 1) % n], par[j])); return Math.abs(e[0] * u[0] + e[1] * u[1]) > Math.cos(5 * Math.PI / 180); });
         if (fr) {
           const rot = angLegible(u), nrm = [-u[1], u[0]];
-          const haciaCalle = d.manzana ? (dentro(add(V, mul(nrm, 1)), d.manzana) ? mul(nrm, -1) : nrm) : nrm;
+          // la manzana del dibujo (como se georreferenció la parcela); si no está, la de Ciudad 3D
+          const MZ = r.manzanaDxf ? limpiarAnillo(r.manzanaDxf) : d.manzana ? limpiarAnillo(d.manzana) : null;
+          const haciaCalle = MZ ? (dentro(add(V, mul(nrm, 1)), MZ) ? mul(nrm, -1) : nrm) : nrm;
           texto(CAPA_CAR, 256, add(b, mul(u, 0.003)), 0.0015, 'L.E.', rot);
-          if (d.manzana && !esquina) {
+          if (MZ && !esquina) {
             // distancia a la esquina: vértice de la manzana sobre la prolongación del frente
-            const cand = limpiarAnillo(d.manzana).map(W => { const w = sub(W, V); return { t: w[0] * u[0] + w[1] * u[1], e: Math.abs(w[0] * u[1] - w[1] * u[0]) }; }).filter(c => c.t > 0.5 && c.e < 3);
-            const t = cand.length ? Math.min(...cand.map(c => c.t)) : rayo(V, u, d.manzana);
+            const cand = MZ.map(W => { const w = sub(W, V); return { t: w[0] * u[0] + w[1] * u[1], e: Math.abs(w[0] * u[1] - w[1] * u[0]) }; }).filter(c => c.t > 0.5 && c.e < 3);
+            const t = cand.length ? Math.min(...cand.map(c => c.t)) : rayo(V, u, MZ);
             if (isFinite(t) && t > 0.5) { texto(CAPA_CAR, 256, add(mul(add(a, b), .5), mul(haciaCalle, 0.0018)), 0.0015, t.toFixed(2), rot); dirFrente.push(t.toFixed(2)); }
           }
         }
@@ -4392,6 +4439,11 @@ function edCardPapel(){
       html += `</div>`;
     }
   }
+  // distancias a las esquinas (textos chicos junto a las L.E.): se pueden corregir a mano
+  const dist = [...(ed.pents?.values() || [])].filter(e => e.tipo === 'TEXT' && /^\d+[.,]\d+$/.test((e.texto || '').trim()) && e.alto > 0 && e.alto <= 0.0016);
+  if (dist.length) html += `<div class="ed-card"><div class="ed-k">Distancias a las esquinas</div>
+    <div class="ed-s">Salen del dibujo de la manzana (capa 07-M-MANZANA) según cómo se georreferenció la parcela. Si el valor es otro, corregilo acá.</div>
+    ${dist.map((e, i) => `<label class="ed-f">Distancia ${i + 1}<input class="edDist" data-h="${e.h}" inputmode="decimal" value="${esc(e.texto.trim())}"></label>`).join('')}</div>`;
   html += `<div class="ed-card"><div class="ed-k">Ficha en PDF</div><div class="ed-s">Al tamaño del layout, en negro y con los espesores de punta de CATASTRO_CABA_PUNTAS.ctb (rojo 0,15 · amarillo 0,20 · blanco 0,25 · verde 0,30 · cian 0,40 · azul 0,50 mm…).</div>
     <button type="button" class="tb" id="edPPdf">Descargar ficha en PDF</button><div class="ed-s" id="edPdfSt"></div></div>`;
   return html;
@@ -4399,6 +4451,10 @@ function edCardPapel(){
 function edCardPapelEventos(){
   const ed = state.ed;
   if ($('edPPdf')) $('edPPdf').onclick = fichaPdf;
+  document.querySelectorAll('#edSide .edDist').forEach(i => {
+    const ap = () => { const v = i.value.trim().replace(',', '.'); const e = edPEnt(i.dataset.h); if (!e || !v || v === e.texto.trim()) return; if (!/^\d+(\.\d+)?$/.test(v)) { edHint('La distancia tiene que ser un número, por ejemplo 17.10'); return; } edPAplicar({ tipo: 'texto', h: i.dataset.h, valor: (+v).toFixed(2) }, 'Distancia a la esquina corregida.'); };
+    i.onchange = ap; i.onkeydown = ev => { if (ev.key === 'Enter') ap(); };
+  });
   if ($('edPLinC')) $('edPLinC').onchange = e => { ed.pcolor = +e.target.value; };
   if ($('edPTxtOk')) {
     const ok = () => {
