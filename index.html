@@ -840,7 +840,7 @@ input.num{font-family:var(--f-mono); text-align:right}
 .plegar{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:6px; font:inherit; font-size:12px; font-weight:600; text-transform:none; letter-spacing:0; padding:3px 9px; cursor:pointer; flex:none}
 .panel.plegado > .body, .panel.plegado > .body + .body{display:none}
 .panel.plegado > h2{border-bottom:0; border-radius:10px}
-.entreg{border-top:1px solid var(--line)}
+.entreg{padding-top:4px}
 .ent-lista{list-style:none; margin:0; padding:0; display:grid; gap:0}
 .ent{display:flex; justify-content:space-between; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid var(--line); flex-wrap:wrap}
 .ent-i{display:grid; gap:3px; flex:1 1 260px}
@@ -1191,8 +1191,8 @@ body{background-color:var(--bg); background-image:linear-gradient(var(--grid) 1p
     <li><a href="#secEd" data-sec="secEd"><span class="sn">4</span>Superficie edificada</a></li>
     <li class="side-g">Dibujo</li>
     <li><a href="#secDxf" data-sec="secDxf"><span class="sn">5</span>Visor y ficha</a></li>
-    <li class="side-g">Conclusión</li>
-    <li><a href="#secCon" data-sec="secCon"><span class="sn">6</span>Conclusión y descargas</a></li>
+    <li class="side-g">Descargas</li>
+    <li><a href="#secCon" data-sec="secCon"><span class="sn">6</span>Archivos para presentar</a></li>
   </ol>
   <div class="side-foot">Art. 23 Ley 6.437 · Título 5 Reglamento Técnico · Detalle Layers Bloques v4</div>
 </nav>
@@ -1299,6 +1299,10 @@ body{background-color:var(--bg); background-image:linear-gradient(var(--grid) 1p
         </div>
       </div>
     </section>
+    <section class="panel" id="secRes" aria-labelledby="hRes">
+      <h2 id="hRes"><span>Resultado de la validación</span></h2>
+      <div class="body concl" id="conclusion"></div>
+    </section>
     <section class="panel obs" id="obsPanel" aria-labelledby="hObs" hidden>
       <h2 id="hObs"><span>Observaciones</span><span class="count" id="obsCount"></span></h2>
       <div class="body"><ul class="avisos" id="avisos"></ul></div>
@@ -1308,12 +1312,10 @@ body{background-color:var(--bg); background-image:linear-gradient(var(--grid) 1p
       <h2 id="hDxf"><span><span class="step">5</span>Visor · completar el DXF y la ficha parcelaria</span></h2>
       <div class="body bq" id="dxfBloques"></div>
     </section>
-    <div class="etapa-h" id="etCon"><span class="etapa-n">Etapa 3</span><span class="etapa-t">Conclusión</span><span class="etapa-s">Resultado del análisis y archivos para presentar</span></div>
+    <div class="etapa-h" id="etCon"><span class="etapa-n">Etapa 3</span><span class="etapa-t">Descargas</span><span class="etapa-s">Archivos para presentar</span></div>
     <section class="panel" id="secCon" aria-labelledby="hCon">
-      <h2 id="hCon"><span><span class="step">6</span>Conclusión y descargas</span></h2>
-      <div class="body concl" id="conclusion"></div>
+      <h2 id="hCon"><span><span class="step">6</span>Archivos para presentar</span></h2>
       <div class="body entreg">
-        <h3 class="h3">Archivos para presentar</h3>
         <ul class="ent-lista">
           <li class="ent"><div class="ent-i"><b>Informe de excedente fiscal y tolerancia</b><span class="st" id="dlStatus">PDF en hoja A4.</span><button class="link-btn" id="bPrev" type="button">Ver vista previa del PDF</button></div><button class="btn" id="bPdf" type="button">Descargar PDF</button></li>
         </ul>
@@ -4911,7 +4913,7 @@ function etapasRender(){
   const it = (href, cls, n, t, st) => `<a href="#${href}" class="${cls}"><span class="e-ic">${cls === 'ok' ? '✓' : cls === 'bad' ? '!' : n}</span>${t}<span class="e-st">${st}</span></a>`;
   bar.innerHTML = it('etValid', sVal, 1, 'Validación', `${rTer[1]} · ${rEd[1]}`) + '<span class="e-sep">›</span>'
     + it('etDib', sDib, 2, 'Dibujo', D ? D.pasos.map(p => p[1]).join(' · ') : 'Disponible con tu DXF') + '<span class="e-sep">›</span>'
-    + it('etCon', sCon, 3, 'Conclusión', `${hechos}/${total} ${total > 1 ? 'archivos descargados' : 'archivo descargado'}`);
+    + it('etCon', sCon, 3, 'Descargas', `${hechos}/${total} ${total > 1 ? 'archivos descargados' : 'archivo descargado'}`);
   entregables(D);
 }
 function entregables(D){
