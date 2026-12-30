@@ -1065,7 +1065,7 @@ body{font-size:14px; -webkit-font-smoothing:antialiased}
 .privacidad{max-width:780px; margin:22px auto 0; text-align:center; font-size:11.5px; color:var(--muted)}
 
 /* ---- Diseño A · Plano técnico ---- */
-body{background-color:var(--bg); background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size:28px 28px}
+body{background-color:var(--bg)}
 .app{display:flex; align-items:flex-start; min-height:100vh}
 .side{position:sticky; top:0; height:100vh; width:256px; flex:none; box-sizing:border-box; background:var(--side); color:var(--side-ink); padding:28px 20px; display:flex; flex-direction:column; gap:28px; overflow-y:auto}
 .side-brand{display:grid; gap:6px}
@@ -3630,7 +3630,7 @@ async function descargarDxf(){
   try {
     const txt = Bloques.escribir(state.dxfTxt, state.bloq.items.filter(it => !it.existente));
     const bytes = Uint8Array.from(txt, ch => ch.charCodeAt(0) & 255);
-    const nombre = state.dxfName.replace(/\.dxf$/i, '') + '_bloques.dxf';
+    const nombre = nombreDxf();
     await guardar(nombre, new Blob([bytes], {type: 'application/dxf'}), 'dxfStatus');
     evento('dxf-bloques', 'DXF completado con bloques');
   } catch(e){ $('dxfStatus').textContent = 'No se pudo generar el DXF: ' + (e.message || e); console.error(e); }
@@ -4284,7 +4284,7 @@ async function descargarDxfEditor(st = 'dxfStatus'){
     const B = Bloques.proponer(ed.txt, ed.sup, ed.modo === 'alta' ? ed.decl : new Map());
     if (B.faltan.length) throw new Error('el DXF no tiene la definición del bloque ' + B.faltan.join(', '));
     const txt = Bloques.escribir(ed.txt, B.items.filter(it => !it.existente));
-    const nombre = state.dxfName.replace(/\.dxf$/i, '') + '_bloques.dxf';
+    const nombre = nombreDxf();
     await guardar(nombre, new Blob([aBytes(txt)], {type: 'application/dxf'}), st);
     evento(ed.modo === 'alta' ? 'dxf-alta' : 'dxf-bloques', ed.modo === 'alta' ? 'DXF completado con alta' : 'DXF completado con bloques');
   } catch(e){ if ($(st)) $(st).textContent = 'No se pudo generar el DXF: ' + (e.message || e); console.error(e); }
@@ -4606,7 +4606,7 @@ function fichaPdf(stId = 'edPdfSt'){
     for (const rl of P.rellenos) if (plot(rl.capa)) rayado(rl);
     for (const t of P.trazos) if (plot(t.capa)) linea(t.pts, t.color);
     for (const t of P.textos) if (plot(t.capa)) texto(t, t.x, t.y, t.alto, t.rot);
-    const nombre = state.dxfName.replace(/\.dxf$/i, '') + '_ficha.pdf';
+    const nombre = smpArchivo() ? `CEP_${smpArchivo()}_ficha.pdf` : state.dxfName.replace(/\.dxf$/i, '') + '_ficha.pdf';
     guardar(nombre, doc.output('blob'), stId);
     evento('ficha-pdf', 'Ficha descargada en PDF');
   } catch(e){ if (st) st.textContent = 'No se pudo generar el PDF: ' + (e.message || e); console.error(e); }
@@ -4820,7 +4820,7 @@ async function formGuardar(clave){
     await cargarPdfLib();
     const campos = Object.fromEntries(Object.entries(M.campos).map(([n, c]) => [n, { ...c, mostrado: formMostrado(c) }]));
     const bytes = await formPdfImpreso(window.PDFLib, M.bytes, campos);
-    const nombre = `${M.archivo}_N${reg.nform}${state.c3d?.res?.smp ? '_' + state.c3d.res.smp : ''}.pdf`.replace(/[^\w.-]+/g, '_');
+    const nombre = (smpArchivo() ? `CEP_${smpArchivo()}_${M.archivo}_N${reg.nform}.pdf` : `${M.archivo}_N${reg.nform}.pdf`).replace(/[^\w.-]+/g, '_');
     guardar(nombre, new Blob([bytes], { type: 'application/pdf' }), 'fmMsg');
     reg.listo = true;
     setTimeout(() => formMsg(`Listo: se descargó ${nombre}. Ya podés cerrar y seguir con la ficha parcelaria.`, 'ok'), 400);
@@ -4874,7 +4874,7 @@ state.descargas = state.descargas || {};
 const guardarBase = guardar;
 guardar = async function(filename, data, st){
   await guardarBase(filename, data, st);
-  const k = /_bloques\.dxf$/i.test(filename) ? 'dxf' : /_ficha\.pdf$/i.test(filename) ? 'ficha' : /^informe_/i.test(filename) ? 'informe' : null;
+  const k = /_bloques\.dxf$|^CEP_.*\.dxf$/i.test(filename) ? 'dxf' : /_ficha\.pdf$/i.test(filename) ? 'ficha' : /^informe_|_informe\.pdf$/i.test(filename) ? 'informe' : null;
   if (k) state.descargas[k] = filename;
   etapasRender();
 };
@@ -4951,6 +4951,14 @@ function entregables(D){
   if ($('entFicha')) $('entFicha').onclick = () => fichaPdf('entFichaSt');
   box.querySelectorAll('[data-entform]').forEach(b => b.onclick = () => formAbrir(b.dataset.entform));
 }
+
+// nombres estandarizados de los archivos: CEP_SSS-MMM-PPP…
+function smpArchivo(){
+  let s = null;
+  try { s = Engine.smpDesdeCert(state.cert) || (state.dxf ? (Engine.nomenclatura(state.dxf, {}).conSmp[0] || {}).smp : null); } catch(e){}
+  return s ? Engine.smpFormato(s) : null;
+}
+function nombreDxf(){ const s = smpArchivo(); return s ? `CEP_${s}.dxf` : state.dxfName.replace(/\.dxf$/i, '') + '_bloques.dxf'; }
 
 // Arma el PDF "impreso" del formulario: dibuja en la hoja la apariencia de cada casillero marcado y el texto de
 // cada campo, y quita los campos, botones, scripts y la aclaración en rojo (lo mismo que imprimir a PDF).
@@ -5432,7 +5440,7 @@ function render(){
 }
 
 /* ---------- Descargas ---------- */
-const nombreArchivo = ext => `informe_TS_${(state.cert.calle||'inmueble').replace(/\s+/g,'')}${state.cert.nro||''}.${ext}`;
+const nombreArchivo = ext => smpArchivo() ? `CEP_${smpArchivo()}_informe.${ext}` : `informe_TS_${(state.cert.calle||'inmueble').replace(/\s+/g,'')}${state.cert.nro||''}.${ext}`;
 let dl = { save: async () => {} };
 async function guardar(filename, data, st = 'dlStatus'){
   const blob = data instanceof Blob ? data : new Blob([data]);
